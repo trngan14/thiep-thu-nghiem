@@ -1680,23 +1680,46 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .scene.g2-open .g2-stage .gcw{animation:gcIn .6s 1.5s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
 .g2-stage .gcw{position:relative;z-index:2;opacity:0;pointer-events:none}
 .mono path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.mono{clip-path:inset(0 100% 0 0);animation:atWipe 2.2s cubic-bezier(.4,0,.2,1) .5s forwards}@keyframes atWipe{to{clip-path:inset(0 0 0 0)}}.cu-emblem .ring .cu-at{width:78%;height:78%;filter:drop-shadow(0 0 8px rgba(255,214,140,.55))}
-/* ===================== 📍 [NHẪN 3D] MỞ MÀN NHẪN 3D + BAY THEO SLIDE + LÓE SÁNG TAY CÔ DÂU ===================== */
-#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;transition:opacity .55s ease}
-#ringIntro{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12vh 24px 11vh;cursor:pointer;
-  background:radial-gradient(65% 48% at 50% 47%,rgba(140,26,46,.52) 0%,rgba(42,6,14,.94) 52%,rgba(10,3,6,.99) 100%);
-  transition:opacity .95s cubic-bezier(.4,0,.2,1),transform .95s cubic-bezier(.4,0,.2,1)}
-#ringIntro.open{opacity:0;transform:scale(1.06);pointer-events:none}
-#ringIntro .ri-halo{position:absolute;left:50%;top:47%;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,232,168,.38) 0%,rgba(224,187,117,.14) 42%,transparent 72%);
-  animation:riPulse 3s ease-in-out infinite}
-@keyframes riPulse{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.08);opacity:1}}
-#ringIntro .ri-top{text-align:center;position:relative;z-index:2}
-#ringIntro .ri-top small{display:block;font:500 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#e0bb75;opacity:.9}
-#ringIntro .ri-top strong{display:block;margin-top:6px;font:600 28px/1.2 var(--serif);color:#fff3cf;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-#ringIntro .ri-top strong i{font-style:italic;color:#e0bb75;font-weight:400}
-#ringIntro .ri-bot{text-align:center;position:relative;z-index:2}
-#ringIntro .ri-bot span{display:inline-block;padding:8px 18px;border-radius:30px;border:1px solid rgba(224,187,117,.55);background:rgba(42,6,14,.55);color:#f6dc9a;font:500 11.5px var(--sans);letter-spacing:.12em;animation:riBlink 2.2s ease-in-out infinite}
-@keyframes riBlink{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+/* ===================== 📍 [NHẪN 3D] TRANG MỞ MÀN VẼ NÉT -> CHUYỂN NHẪN 3D + CHỮ ===================== */
+#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;transition:opacity .65s ease}
+#sRing{min-height:100dvh;justify-content:space-between;padding:max(42px,8vh) 22px max(34px,7vh);text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(75% 52% at 50% 45%,rgba(140,26,46,.42) 0%,rgba(42,6,14,.88) 54%,rgba(12,3,6,.98) 100%)}
+#sRing .sr-halo{position:absolute;left:50%;top:45%;width:290px;height:290px;margin:-145px 0 0 -145px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,232,168,.34) 0%,rgba(224,187,117,.12) 45%,transparent 72%);
+  animation:srPulse 3.4s ease-in-out infinite}
+@keyframes srPulse{0%,100%{transform:scale(.92);opacity:.72}50%{transform:scale(1.1);opacity:1}}
+#sRing .sr-top{position:relative;z-index:2;opacity:0;transform:translateY(-14px);animation:srUp .9s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
+#sRing .sr-top small{display:block;font:500 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#e0bb75}
+#sRing .sr-top b{display:inline-block;margin-top:6px;font:600 13px var(--serif);letter-spacing:.26em;color:#fff3cf;padding:4px 14px;border-top:1px solid rgba(224,187,117,.45);border-bottom:1px solid rgba(224,187,117,.45)}
+
+/* Khung vẽ nét SVG nhẫn kim cương -> mờ dần khi chuyển sang nhẫn 3D thật */
+#sRing .sr-stage{position:relative;width:240px;height:240px;display:grid;place-items:center;margin:auto;z-index:2}
+#sRing .sr-sketch{width:220px;height:220px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,220,140,.55));transition:opacity .75s ease,transform .75s ease}
+#sRing.morphed .sr-sketch{opacity:0;transform:scale(1.06)}
+#sRing .sr-sketch .sk{fill:none;stroke:url(#skGold);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw var(--d,1.2s) cubic-bezier(.4,0,.2,1) var(--dl,0s) forwards}
+@keyframes skDraw{to{stroke-dashoffset:0}}
+#sRing .sr-morph{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff9e6 0%,rgba(255,224,140,.7) 26%,rgba(224,187,117,.18) 52%,transparent 72%);opacity:0;transform:scale(.2)}
+#sRing.morphed .sr-morph{animation:srMorph 1.15s cubic-bezier(.15,.9,.2,1) forwards}
+@keyframes srMorph{0%{opacity:0;transform:scale(.2)}28%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.55)}}
+
+#sRing .sr-bot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+#sRing .sr-names{font:400 clamp(34px,9.5vw,48px)/1.18 'Great Vibes','Playfair Display',serif;
+  background:linear-gradient(110deg,#e0bb75 15%,#fff6d6 45%,#f6dc9a 65%,#c9973f 90%);background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:translateY(16px);animation:srUp .95s cubic-bezier(.2,.8,.2,1) 1.75s forwards,gbFoil 4.5s linear 2.2s infinite}
+#sRing .sr-sub{font:400 12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(248,242,228,.82);
+  opacity:0;transform:translateY(12px);animation:srUp .85s ease 2.05s forwards}
+#sRing .sr-cue{margin-top:8px;padding:7px 18px;border-radius:30px;border:1px solid rgba(224,187,117,.5);background:rgba(42,6,14,.55);
+  color:#f6dc9a;font:500 11.5px var(--sans);letter-spacing:.08em;cursor:pointer;
+  opacity:0;animation:srUp .8s ease 2.35s forwards,srBob 2.2s ease-in-out 3.1s infinite}
+@keyframes srUp{to{opacity:1;transform:none}}
+@keyframes srBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* Tinh chỉnh nhẹ trang bìa để dòng gợi ý không đè lên icon */
+.scene[data-i="0"] .card.cov{margin-bottom:28px}
+.scene[data-i="0"] .gbox{padding:8px 12px;margin:8px auto 2px}
+.scene[data-i="0"] .hint{position:relative;bottom:auto;margin-top:10px}
 
 /* Lóe sáng rực rỡ khi nhẫn 3D bay vào ngón tay cô dâu ở ảnh Hạ Long */
 #ringFlash{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:46;opacity:0}
@@ -1784,16 +1807,44 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 <button class="nav sound" id="snd" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w w2" d="M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><span class="sndhint" id="sndhint">Chạm để bật nhạc ♪</span>
 <nav class="dots" id="dots" aria-label="Các phần của thiệp"></nav>
 
-<!-- 📍 [NHẪN 3D] MỞ MÀN BẰNG NHẪN CƯỚI 3D (thay rèm nhung) + Canvas WebGL + Hiệu ứng lóe sáng -->
-<div id="ringIntro" role="presentation">
-  <div class="ri-halo"></div>
-  <div class="ri-top"><small>Thiệp mời cưới</small><strong>An <i>&amp;</i> Trang</strong></div>
-  <div class="ri-bot"><span>✦ Chạm để mở thiệp ✦</span></div>
-</div>
+<!-- 📍 [NHẪN 3D] Canvas WebGL nhẫn 3D + Hiệu ứng lóe sáng tay cô dâu -->
 <canvas id="ring3d" aria-hidden="true"></canvas>
 <div id="ringFlash" aria-hidden="true"><i class="rf-c"></i><i class="rf-st"></i><i class="rf-w"></i><i class="rf-w w2"></i><i class="rf-tw"></i></div>
 <div class="hero-light"></div>
 <main id="stage">
+<!-- 0 Opening 3D Ring (Vẽ nét -> chuyển thành nhẫn 3D + chữ, kéo xuống sang trang bìa) -->
+<section class="scene active" id="sRing" data-i="ring">
+  <div class="sr-halo"></div>
+  <div class="sr-top">
+    <small>Save The Date · 20.12.2026</small>
+    <b>THIỆP MỜI CƯỚI</b>
+  </div>
+  <div class="sr-stage">
+    <div class="sr-morph"></div>
+    <svg class="sr-sketch" viewBox="0 0 220 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="skGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="50%" stop-color="#e0bb75"/>
+          <stop offset="100%" stop-color="#f6dc9a"/>
+        </linearGradient>
+      </defs>
+      <!-- Vòng thân nhẫn nét vẽ tay -->
+      <ellipse class="sk" pathLength="1" cx="110" cy="130" rx="64" ry="58" stroke-width="2.2" style="--d:1.1s;--dl:.1s"/>
+      <ellipse class="sk" pathLength="1" cx="110" cy="132" rx="55" ry="49" stroke-width="1.3" opacity=".8" style="--d:1s;--dl:.25s"/>
+      <!-- Ổ chấu & viên kim cương phía trên -->
+      <path class="sk" pathLength="1" d="M84 62 L96 44 L124 44 L136 62 L110 86 Z" stroke-width="2" style="--d:.85s;--dl:.55s"/>
+      <path class="sk" pathLength="1" d="M84 62 L136 62 M96 44 L103 62 L110 86 M124 44 L117 62 L110 86 M103 62 L110 44 L117 62" stroke-width="1.15" opacity=".85" style="--d:.75s;--dl:.75s"/>
+      <!-- Tia sáng phác thảo quanh kim cương -->
+      <path class="sk" pathLength="1" d="M110 18 L110 32 M64 42 L74 50 M156 42 L146 50 M56 76 L68 74 M164 76 L152 74" stroke-width="1.4" opacity=".85" style="--d:.5s;--dl:1.05s"/>
+    </svg>
+  </div>
+  <div class="sr-bot">
+    <div class="sr-names">Trọng An &amp; Thu Trang</div>
+    <div class="sr-sub">Lời hẹn ước trăm năm</div>
+    <button type="button" class="sr-cue" onclick="go(1)">Vuốt lên để mở thiệp ⌄</button>
+  </div>
+</section>
 <!-- 1 Cover -->
 <section class="scene" data-i="0">
   <div class="lotus-wrap"><div class="lsvg"></div></div>
@@ -2556,18 +2607,15 @@ function stcStop(){STC.on=0;cancelAnimationFrame(STC.raf)}
 function skyFlash(col,big){const e=$('#sC .sf');if(!e)return;e.style.setProperty('--fc',col);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');
  if(big){const s=$('#sC');s.classList.remove('thump');void s.offsetWidth;s.classList.add('thump')}}
 
-/* ===================== 📍 [NHẪN 3D] MỞ MÀN BẰNG NHẪN 3D + CHIA SẺ TRẠNG THÁI CHO ENGINE 3D ===================== */
-window.__RING={opened:false,getCur:()=>cur,IBS,JD,JPH,app,STG,burst};
-(function(){const ri=$('#ringIntro'),hl=$('.hero-light');
+/* ===================== 📍 [NHẪN 3D] MỞ MÀN VẼ NÉT -> CHUYỂN NHẪN 3D + CHIA SẺ TRẠNG THÁI ===================== */
+window.__RING={morphed:false,getCur:()=>cur,IBS,JD,JPH,app,STG,burst};
+(function(){const sr=$('#sRing'),cov=document.querySelector('.scene[data-i="0"]');
  const sp=$('.cov .ttl span');if(sp){sp.innerHTML=[...sp.textContent].map((c,i)=>'<span class="ch" style="--k:'+i+'">'+(c==' '?'&nbsp;':c)+'</span>').join('');sp.setAttribute('aria-label','LỄ THÀNH HÔN')}
- const hs=document.createElement('div');hs.className='hero-sparks';scenes[0].insertBefore(hs,scenes[0].firstChild);
- for(let i=0;i<(LITE?12:26);i++){const e=document.createElement('i');e.style.cssText='left:'+(Math.random()*96+2)+'%;top:'+(Math.random()*92+2)+'%;--s:'+(6+Math.random()*10)+'px;--t:'+(2.2+Math.random()*2.4)+'s;--dl:-'+(Math.random()*4)+'s';hs.appendChild(e)}
- if(!ri)return;
- function openRing(){if(window.__RING.opened)return;window.__RING.opened=true;app.classList.add('opened');ri.classList.add('open');app.classList.add('hero-play');if(hl)hl.classList.add('go');
-  setTimeout(()=>{try{burst(70)}catch(e){}},600);
-  setTimeout(()=>{ri.style.display='none';if(hl)hl.style.display='none'},1100);setTimeout(()=>app.classList.remove('hero-play'),9500)}
- ri.addEventListener('pointerdown',openRing,{passive:true});ri.addEventListener('click',openRing);ri.addEventListener('touchend',openRing,{passive:true});
- setTimeout(openRing,2600)})();
+ if(cov){const hs=document.createElement('div');hs.className='hero-sparks';cov.insertBefore(hs,cov.firstChild);
+  for(let i=0;i<(LITE?12:26);i++){const e=document.createElement('i');e.style.cssText='left:'+(Math.random()*96+2)+'%;top:'+(Math.random()*92+2)+'%;--s:'+(6+Math.random()*10)+'px;--t:'+(2.2+Math.random()*2.4)+'s;--dl:-'+(Math.random()*4)+'s';hs.appendChild(e)}}
+ app.classList.add('opened');
+ // Sau ~1.45s vẽ xong nét SVG -> chuyển hóa thành nhẫn 3D thật + lóe sáng nhẹ
+ setTimeout(()=>{window.__RING.morphed=true;if(sr)sr.classList.add('morphed');try{burst(45)}catch(e){}},1450)})();
 // start
 $('#up').style.visibility='hidden';
 /* ===================== 📍 [HIỆU ỨNG] INTERSECTIONOBSERVER: kích hoạt hoạt ảnh khi cuộn tới (tìm: INTERSECTIONOBSERVER) =====================
@@ -2717,7 +2765,7 @@ if (R && canvas) {
     return { sx: px / aR.width, sy: py / aR.height, px, py };
   }
 
-  let curX = 0.5, curY = 0.47, curS = 1.15, curOp = 1, rotX = 0.35, rotY = 0, rotZ = 0.12;
+  let curX = 0.5, curY = 0.45, curS = 0.92, curOp = 0, rotX = 0.35, rotY = 0, rotZ = 0.1;
   let docked = false, flashFired = false, dockTimer = 0;
 
   function triggerFlash(px, py) {
@@ -2741,25 +2789,25 @@ if (R && canvas) {
     const inJourney = (c === R.IBS);
     const jIdx = R.JD ? R.JD.idx : -1;
 
-    let tx = 0.5, ty = 0.47, ts = 1.12, top = 1, trx = 0.36, trz = 0.12, spin = 0.85, lerpSpd = 0.075;
+    let tx = 0.5, ty = 0.45, ts = 1.08, top = 1, trx = 0.34, trz = 0.08, spin = 0.85, lerpSpd = 0.08;
 
-    if (!R.opened) {
-      // Opening hero: big 3D ring floating at center
-      tx = 0.5; ty = 0.47; ts = 1.18; top = 1; trx = 0.34; trz = 0.1; spin = 0.9;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    } else if (c === 0) {
-      // Cover page: graceful top-right above couple
-      tx = 0.82; ty = 0.13; ts = 0.34; top = 1; trx = 0.48; trz = -0.18; spin = 0.7;
+    if (c === 0) {
+      // Scene 0 (#sRing): Chờ vẽ nét xong (morphed=true) mới hiện nhẫn 3D lớn ngay giữa
+      tx = 0.5; ty = 0.45; ts = R.morphed ? 1.12 : 0.86; top = R.morphed ? 1 : 0; trx = 0.34; trz = 0.08; spin = 0.85;
       docked = false; flashFired = false;
       if (flashEl) flashEl.classList.remove('boom', 'glint');
     } else if (c === 1) {
-      // Lời tâm sự: floating elegantly top-center above "10 năm"
+      // Scene 1 (Trang bìa Lễ Thành Hôn): Thu nhỏ lướt lên góc trên bên phải
+      tx = 0.82; ty = 0.12; ts = 0.33; top = 1; trx = 0.48; trz = -0.18; spin = 0.7;
+      docked = false; flashFired = false;
+      if (flashEl) flashEl.classList.remove('boom', 'glint');
+    } else if (c === 2) {
+      // Scene 2 (Lời tâm sự): Lướt ra giữa phía trên dòng "10 năm..."
       tx = 0.5; ty = 0.16; ts = 0.42; top = 1; trx = 0.4; trz = 0.08; spin = 0.65;
       docked = false; flashFired = false;
       if (flashEl) flashEl.classList.remove('boom', 'glint');
     } else if (inJourney && jIdx < 4) {
-      // Journey stops 01..04: gliding smoothly along top-right of photo frame
+      // Hành trình thanh xuân 01..04: Bay mượt dọc góc trên bên phải khung ảnh
       const poses = [
         [0.84, 0.16, 0.32, 0.45, -0.15],
         [0.84, 0.22, 0.31, 0.35, 0.12],
@@ -2771,7 +2819,7 @@ if (R && canvas) {
       docked = false; flashFired = false;
       if (flashEl) flashEl.classList.remove('boom', 'glint');
     } else if (inJourney && jIdx === 4) {
-      // STOP 05 - HẠ LONG: Fly smoothly right onto the bride's ring finger & flash!
+      // Chặng 05 - Hạ Long: Bay thẳng vào ngón tay cô dâu & lóe sáng!
       const h = getBrideHandTarget();
       tx = h.sx; ty = h.sy; ts = 0.13; trx = 0.28; trz = 0.05; spin = 1.8; lerpSpd = 0.11;
       const dist = Math.hypot(tx - curX, ty - curY);
@@ -2782,14 +2830,13 @@ if (R && canvas) {
         triggerFlash(h.px, h.py);
       }
       if (docked) {
-        // Keep twinkle locked on finger while gently dissolving 3D ring into the real ring
         if (flashEl) { flashEl.style.left = h.px + 'px'; flashEl.style.top = h.py + 'px'; }
         top = (t - dockTimer < 420) ? 1 : 0;
       } else {
         top = 1;
       }
     } else {
-      // Past Hạ Long (Proposal, Gallery, Save The Date, Calendar, Gift Box): hide 3D ring to keep GPU 100% free
+      // Qua Hạ Long: Ẩn nhẫn 3D để nhường sân khấu cho pháo hoa, album, lịch & hộp quà
       tx = 0.5; ty = 0.2; ts = 0.15; top = 0;
       docked = false; flashFired = false;
       if (flashEl) flashEl.classList.remove('boom', 'glint');
