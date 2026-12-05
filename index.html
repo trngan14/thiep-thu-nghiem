@@ -2524,88 +2524,353 @@ if (canvas && hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.38;
+  renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
   camera.position.set(0, 0.15, 4.35);
 
-  // Luminous Jewelry Light-Tent Environment (80% bright white/ice-silver dome + crisp cyan/gold/sapphire prism bands -> NEVER dark/black!)
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color('#dceafa');
-  const addPanel = (col, x, y, z, w, h) => {
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
-    );
-    m.position.set(x, y, z);
-    m.lookAt(0, 0, 0);
-    envScene.add(m);
-  };
-  // Bright white studio tent panels for luminous silver S925 sheen
-  addPanel(0xffffff, 0, 6.5, 2, 14, 9);
-  addPanel(0xffffff, 6.5, 3, 4, 10, 9);
-  addPanel(0xffffff, -6.5, 3, 4, 10, 9);
-  addPanel(0xf4f9ff, 0, -6.5, 3, 14, 8);
-  addPanel(0xffffff, 0, 2, -7, 14, 9);
-  // Icy aqua, diamond-blue & warm champagne fire strips (gives bright sparkling facets like reference!)
-  addPanel(0x66e6ff, 4.2, 2.2, 5.5, 2.8, 4.2);
-  addPanel(0x9ff2ff, -4.2, 1.8, 5.5, 2.8, 4.2);
-  addPanel(0xffe7a8, 2.6, -2.0, 5.2, 2.2, 3.0);
-  addPanel(0xd8b8ff, -2.8, -1.6, 5.2, 2.0, 2.8);
-  // Small deep-sapphire contrast accents (just enough for crisp facet edges without making anything black)
-  addPanel(0x1f4b8f, 0, 0.5, 6.5, 1.1, 1.1);
-  addPanel(0x1c3d75, 5.5, -1.2, 2.5, 1.2, 2.2);
-  addPanel(0x1c3d75, -5.5, -1.2, 2.5, 1.2, 2.2);
+  // =========================================================================
+  // 1. TRUE HIGH-CONTRAST METALLIC SILVER STUDIO (PMREM for Bạc Kim S925)
+  // =========================================================================
+  const silverScene = new THREE.Scene();
+  const silverDomeGeo = new THREE.SphereGeometry(25, 64, 32);
+  const silverDomeMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: {
+      uDark: { value: new THREE.Color(0x0b0d12) },
+      uSteel: { value: new THREE.Color(0x525864) },
+      uSilver: { value: new THREE.Color(0xdce2ec) },
+      uWarm: { value: new THREE.Color(0xe6dfd6) },
+      uExposure: { value: 1.04 },
+    },
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uDark;
+      uniform vec3 uSteel;
+      uniform vec3 uSilver;
+      uniform vec3 uWarm;
+      uniform float uExposure;
+      varying vec3 vDir;
+
+      void main() {
+        vec3 d = normalize(vDir);
+        float y = d.y;
+        float az = atan(d.z, d.x);
+
+        vec3 col = mix(uDark, uSteel, smoothstep(-0.35, 0.55, y) * 0.72);
+        float horizBand = exp(-pow((y - 0.08) * 3.8, 2.0));
+        col = mix(col, uSteel * 1.15, horizBand * 0.65);
+
+        float strip1 = smoothstep(0.76, 0.94, dot(d, normalize(vec3(0.62, 0.58, 0.52))));
+        float strip2 = smoothstep(0.78, 0.95, dot(d, normalize(vec3(-0.68, 0.48, 0.55))));
+        float strip3 = smoothstep(0.82, 0.96, dot(d, normalize(vec3(0.05, 0.94, -0.32))));
+        float strip4 = smoothstep(0.80, 0.95, dot(d, normalize(vec3(0.45, -0.35, 0.82))));
+        float strip5 = smoothstep(0.80, 0.95, dot(d, normalize(vec3(-0.55, 0.25, -0.79))));
+
+        col += uSilver * strip1 * 2.4;
+        col += uWarm * strip2 * 2.1;
+        col += vec3(1.0) * strip3 * 2.6;
+        col += uSilver * strip4 * 1.4;
+        col += uWarm * strip5 * 1.8;
+
+        float darkBand1 = smoothstep(0.78, 0.90, dot(d, normalize(vec3(0.85, 0.05, -0.52))));
+        float darkBand2 = smoothstep(0.78, 0.90, dot(d, normalize(vec3(-0.85, 0.08, -0.50))));
+        float darkEquator = smoothstep(0.14, 0.0, abs(y + 0.14)) * (0.55 + 0.45 * sin(az * 2.0));
+        col = mix(col, uDark, clamp(darkBand1 + darkBand2 + darkEquator * 0.75, 0.0, 0.94));
+
+        gl_FragColor = vec4(col * uExposure, 1.0);
+      }
+    `,
+  });
+  silverScene.add(new THREE.Mesh(silverDomeGeo, silverDomeMat));
+
+  const silverCubeRT = new THREE.WebGLCubeRenderTarget(256, {
+    type: THREE.HalfFloatType,
+    generateMipmaps: true,
+    minFilter: THREE.LinearMipmapLinearFilter,
+  });
+  new THREE.CubeCamera(0.1, 100, silverCubeRT).update(renderer, silverScene);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(envScene, 0.02).texture;
+  pmrem.compileCubemapShader();
+  scene.environment = pmrem.fromCubemap(silverCubeRT.texture).texture;
   pmrem.dispose();
+  silverCubeRT.dispose();
+  silverDomeGeo.dispose();
+  silverDomeMat.dispose();
 
-  // Bright multi-angle jewelry lighting so silver stays bright white-silver and diamonds glow crystalline
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd4eaff, 1.45));
-  scene.add(new THREE.AmbientLight(0xf2f8ff, 0.75));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2);
-  key.position.set(3, 5, 6);
+  // =========================================================================
+  // 2. ULTRA-CRISP CRYSTAL STUDIO DOME FOR DIAMONDS (CubeTexture)
+  // =========================================================================
+  const diamondScene = new THREE.Scene();
+  const diamondDomeGeo = new THREE.SphereGeometry(25, 64, 32);
+  const diamondDomeMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vDir;
+      void main() {
+        vec3 d = normalize(vDir);
+        float y = d.y;
+        float az = atan(d.z, d.x);
+
+        vec3 col = vec3(0.025, 0.035, 0.055);
+        float radialPetals = smoothstep(0.22, 0.55, cos(az * 8.0));
+        float midRing = smoothstep(0.08, 0.32, y) * (1.0 - smoothstep(0.62, 0.78, y));
+        col += vec3(3.0, 3.15, 3.4) * midRing * radialPetals;
+
+        float crownRing = smoothstep(0.72, 0.79, y) * (1.0 - smoothstep(0.84, 0.90, y));
+        col += vec3(3.4, 3.5, 3.8) * crownRing * smoothstep(0.35, 0.75, sin(az * 8.0));
+
+        float horizStrips = smoothstep(0.40, 0.70, cos(az * 6.0 + 0.5)) * smoothstep(0.42, 0.0, abs(y + 0.05));
+        col += vec3(3.0, 3.1, 3.3) * horizStrips;
+
+        float lowerRing = smoothstep(-0.2, -0.65, y) * (1.0 - smoothstep(-0.75, -0.95, y));
+        col += vec3(1.8, 1.9, 2.1) * lowerRing * smoothstep(0.1, 0.55, cos(az * 6.0));
+
+        vec3 pts[8];
+        pts[0] = normalize(vec3(0.55, 0.68, 0.48));
+        pts[1] = normalize(vec3(-0.58, 0.65, 0.49));
+        pts[2] = normalize(vec3(0.32, 0.66, -0.68));
+        pts[3] = normalize(vec3(-0.36, 0.64, -0.68));
+        pts[4] = normalize(vec3(0.82, 0.38, 0.42));
+        pts[5] = normalize(vec3(-0.82, 0.38, 0.42));
+        pts[6] = normalize(vec3(0.65, 0.28, -0.71));
+        pts[7] = normalize(vec3(-0.65, 0.28, -0.71));
+        for (int i = 0; i < 8; i++) {
+          float sp = pow(max(dot(d, pts[i]), 0.0), 72.0);
+          col += vec3(6.2, 6.4, 6.8) * sp;
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  diamondScene.add(new THREE.Mesh(diamondDomeGeo, diamondDomeMat));
+
+  const diamondCubeRT = new THREE.WebGLCubeRenderTarget(isMob ? 256 : 512, {
+    type: THREE.HalfFloatType,
+    generateMipmaps: true,
+    minFilter: THREE.LinearMipmapLinearFilter,
+  });
+  new THREE.CubeCamera(0.1, 100, diamondCubeRT).update(renderer, diamondScene);
+  diamondDomeGeo.dispose();
+  diamondDomeMat.dispose();
+
+  // =========================================================================
+  // 3. PRECISION JEWELRY LIGHTING (No flat Ambient/Hemisphere white wash!)
+  // =========================================================================
+  const key = new THREE.DirectionalLight(0xffffff, 1.45);
+  key.position.set(4, 7, 5);
   scene.add(key);
-  const ice = new THREE.DirectionalLight(0xb8f0ff, 1.5);
-  ice.position.set(-4, 2.5, 5);
-  scene.add(ice);
-  const warm = new THREE.DirectionalLight(0xfff0cc, 1.0);
-  warm.position.set(0, -3, 4);
-  scene.add(warm);
-  const glintLight = new THREE.PointLight(0xffffff, 3.4, 15);
+  const fill = new THREE.DirectionalLight(0xeef5ff, 0.9);
+  fill.position.set(-6, 3, 4);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xfff6ea, 1.15);
+  rim.position.set(0, 4, -6);
+  scene.add(rim);
+  const glintLight = new THREE.PointLight(0xffffff, 1.1, 12);
   glintLight.position.set(2, 2.5, 4);
   scene.add(glintLight);
 
   const pivot = new THREE.Group();
   scene.add(pivot);
 
-  // Crystalline Icy-White 57-Facet Diamond (luminous inner fire + crisp facets, ZERO dark/black look)
-  const diamondMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#eefcff'),
-    emissive: new THREE.Color('#66d6ff'),
-    emissiveIntensity: 0.16,
-    metalness: 0.76,
-    roughness: 0.02,
-    ior: 2.417,
-    reflectivity: 1.0,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.0,
-    iridescence: 1.0,
-    iridescenceIOR: 2.35,
-    iridescenceThicknessRange: [150, 480],
-    envMapIntensity: 2.15,
-    flatShading: true
+  // =========================================================================
+  // 4. 25-PLANE 5-BOUNCE RAY-TRACED DIAMOND SHADER (Hearts & Arrows + Fire)
+  // =========================================================================
+  const diamondMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tEnv: { value: diamondCubeRT.texture },
+      uTime: { value: 0 },
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      varying vec3 vLocalPos;
+      varying vec3 vLocalNormal;
+      varying vec3 vRotX;
+      varying vec3 vRotY;
+      varying vec3 vRotZ;
+
+      void main() {
+        vLocalPos = position;
+        vLocalNormal = normalize(normal);
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        vWorldPos = worldPos.xyz;
+        vWorldNormal = normalize(mat3(modelMatrix) * normal);
+        vRotX = normalize(modelMatrix[0].xyz);
+        vRotY = normalize(modelMatrix[1].xyz);
+        vRotZ = normalize(modelMatrix[2].xyz);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: `
+      uniform samplerCube tEnv;
+      uniform float uTime;
+
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      varying vec3 vLocalPos;
+      varying vec3 vLocalNormal;
+      varying vec3 vRotX;
+      varying vec3 vRotY;
+      varying vec3 vRotZ;
+
+      const float IOR_R = 2.392;
+      const float IOR_G = 2.417;
+      const float IOR_B = 2.462;
+
+      void intersectDiamond(vec3 ro, vec3 rd, out float hitT, out vec3 hitN) {
+        hitT = 1e6;
+        hitN = vec3(0.0, 1.0, 0.0);
+
+        if (rd.y > 1e-4) {
+          float t = (0.31 - ro.y) / rd.y;
+          if (t > 1e-4 && t < hitT) {
+            hitT = t;
+            hitN = vec3(0.0, 1.0, 0.0);
+          }
+        }
+
+        for (int i = 0; i < 8; i++) {
+          float ang = float(i) * 0.78539816339;
+          float ca = cos(ang);
+          float sa = sin(ang);
+
+          vec3 nC = vec3(0.5437 * ca, 0.8393, 0.5437 * sa);
+          float denomC = dot(rd, nC);
+          if (denomC > 1e-4) {
+            float t = (0.5647 - dot(ro, nC)) / denomC;
+            if (t > 1e-4 && t < hitT) { hitT = t; hitN = nC; }
+          }
+
+          vec3 nP = vec3(0.6408 * ca, -0.7677, 0.6408 * sa);
+          float denomP = dot(rd, nP);
+          if (denomP > 1e-4) {
+            float t = (0.6602 - dot(ro, nP)) / denomP;
+            if (t > 1e-4 && t < hitT) { hitT = t; hitN = nP; }
+          }
+
+          float angLG = ang + 0.39269908169;
+          float cl = cos(angLG);
+          float sl = sin(angLG);
+          vec3 nLG = vec3(0.678 * cl, -0.735, 0.678 * sl);
+          float denomLG = dot(rd, nLG);
+          if (denomLG > 1e-4) {
+            float t = (0.672 - dot(ro, nLG)) / denomLG;
+            if (t > 1e-4 && t < hitT) { hitT = t; hitN = nLG; }
+          }
+        }
+      }
+
+      float fresnelSchlick(float cosTheta, float f0) {
+        return f0 + (1.0 - f0) * pow(clamp(1.0 - cosTheta, 0.0, 1.0), 5.0);
+      }
+
+      float traceChannel(vec3 startPos, vec3 startDir, float ior, mat3 localToWorld, int channelIdx) {
+        vec3 ro = startPos;
+        vec3 rd = startDir;
+        float energy = 1.0;
+        float accum = 0.0;
+
+        for (int bounce = 0; bounce < 5; bounce++) {
+          float t;
+          vec3 nOut;
+          intersectDiamond(ro, rd, t, nOut);
+          ro = ro + rd * t;
+          vec3 nIn = -nOut;
+          vec3 refrOut = refract(rd, nIn, ior);
+
+          if (length(refrOut) < 0.001) {
+            rd = reflect(rd, nIn);
+            ro += nIn * 0.0015;
+            energy *= 0.96;
+          } else {
+            float cosExit = abs(dot(rd, nIn));
+            float reflFrac = fresnelSchlick(cosExit, 0.172);
+            float exitFrac = 1.0 - reflFrac;
+            vec3 worldExitDir = normalize(localToWorld * refrOut);
+            vec3 envSample = textureCube(tEnv, worldExitDir).rgb;
+            float val = channelIdx == 0 ? envSample.r : (channelIdx == 1 ? envSample.g : envSample.b);
+            accum += energy * exitFrac * val;
+            energy *= reflFrac * 0.95;
+            rd = reflect(rd, nIn);
+            ro += nIn * 0.0015;
+            if (energy < 0.04) break;
+          }
+        }
+
+        if (energy > 0.04) {
+          vec3 worldDir = normalize(localToWorld * rd);
+          vec3 envSample = textureCube(tEnv, worldDir).rgb;
+          float val = channelIdx == 0 ? envSample.r : (channelIdx == 1 ? envSample.g : envSample.b);
+          accum += energy * val * 0.9;
+        }
+        return accum;
+      }
+
+      void main() {
+        vec3 N = normalize(vWorldNormal);
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        if (dot(N, V) < 0.0) N = -N;
+        vec3 I = -V;
+
+        mat3 localToWorld = mat3(normalize(vRotX), normalize(vRotY), normalize(vRotZ));
+        mat3 worldToLocal = transpose(localToWorld);
+        vec3 localN = normalize(vLocalNormal);
+        vec3 localI = normalize(worldToLocal * I);
+        if (dot(localN, -localI) < 0.0) localN = -localN;
+
+        float NdotV = clamp(dot(N, V), 0.0, 1.0);
+        float fresnel = fresnelSchlick(NdotV, 0.172);
+        vec3 outerRefl = textureCube(tEnv, reflect(I, N)).rgb;
+
+        vec3 refrR = refract(localI, localN, 1.0 / IOR_R);
+        vec3 refrG = refract(localI, localN, 1.0 / IOR_G);
+        vec3 refrB = refract(localI, localN, 1.0 / IOR_B);
+
+        vec3 startPos = vLocalPos - localN * 0.002;
+        float rVal = traceChannel(startPos, normalize(refrR), IOR_R, localToWorld, 0);
+        float gVal = traceChannel(startPos, normalize(refrG), IOR_G, localToWorld, 1);
+        float bVal = traceChannel(startPos, normalize(refrB), IOR_B, localToWorld, 2);
+
+        vec3 internalColor = vec3(rVal, gVal, bVal);
+        float luma = dot(internalColor, vec3(0.299, 0.587, 0.114));
+        vec3 fire = (internalColor - vec3(luma)) * 1.55;
+        internalColor = vec3(luma) + fire;
+
+        vec3 color = mix(internalColor * 0.92, outerRefl * 0.95, fresnel * 0.65);
+        color *= vec3(0.99, 1.0, 1.03);
+        color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+        gl_FragColor = vec4(max(color, vec3(0.0)), 1.0);
+      }
+    `,
+    side: THREE.FrontSide,
   });
 
-  // Bright luminous Sterling Silver S925 / Platinum band (satin-mirror white silver, never charcoal)
-  const silverMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#ffffff'),
-    metalness: 0.9,
-    roughness: 0.13,
-    envMapIntensity: 1.6
+  // Authentic Liquid-Mirror Metallic Sterling Silver (Bạc Kim S925)
+  const silverMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xe4e8ee),
+    metalness: 1.0,
+    roughness: 0.048,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.04,
+    reflectivity: 1.0,
+    envMapIntensity: 1.24,
   });
 
   let loaded = false, visible = true, raf = 0, lastT = 0;
@@ -2633,12 +2898,20 @@ if (canvas && hero) {
     model.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;
       const mn = (obj.material.name || '').toLowerCase();
-      if (mn.includes('diamond') || mn.includes('gem') || mn.includes('stone')) {
+      const on = (obj.name || '').toLowerCase();
+      if (mn.includes('diamond') || mn.includes('gem') || mn.includes('stone') || on.includes('diamond')) {
         obj.material = diamondMat;
+      } else if (on.includes('engraving')) {
+        // Keep "An ♥ Trang" crisp oxidized dark laser engraving without glare washout
+        obj.material.metalness = 0.12;
+        obj.material.roughness = 0.88;
+        obj.material.envMapIntensity = 0.22;
+        obj.renderOrder = 2;
+        obj.material.needsUpdate = true;
       } else if (mn.includes('silver') || mn.includes('metal') || mn.includes('s925') || mn.includes('gold')) {
         obj.material = silverMat;
       } else {
-        obj.material.envMapIntensity = 1.3;
+        obj.material.envMapIntensity = 0.6;
         obj.material.needsUpdate = true;
       }
     });
@@ -2649,10 +2922,6 @@ if (canvas && hero) {
   });
 
   // Smooth multi-angle luxury showcase choreography (14s seamless loop):
-  // [0..3.5s] Top-front crown view (khoe trọn 57 mặt cắt kim cương chủ + đá tấm hai bên như ảnh mẫu)
-  // [3.5..8s] Full 360° spin at 3/4 angle (khoe toàn thể dáng nhẫn, 4 chấu ôm, độ bóng bạc S925)
-  // [8..11.5s] Tilted engraving hero view (khoe mặt kim cương + dòng khắc "An ♥ Trang" bên trong)
-  // [11.5..14s] Glide smoothly back to crown showcase
   const smooth = (x) => x * x * (3 - 2 * x);
   const lerp = (a, b, t) => a + (b - a) * t;
   let t0 = 0;
@@ -2669,14 +2938,12 @@ if (canvas && hero) {
     let rx = 0.4, ry = 0, rz = 0, sc = 1;
 
     if (s < 3.5) {
-      // Phase 1: Diamond crown facing viewer + gentle shimmer tilt
       const p = s / 3.5;
       rx = 1.12 + Math.sin(p * Math.PI) * 0.12;
       ry = Math.sin(p * Math.PI * 2) * 0.28;
       rz = Math.sin(p * Math.PI) * 0.06;
       sc = 1.08;
     } else if (s < 8.0) {
-      // Phase 2: Lift up to 3/4 and perform full graceful 360° showcase spin
       const p = (s - 3.5) / 4.5;
       const e = smooth(Math.min(1, p * 2.5));
       rx = lerp(1.12, 0.34, e);
@@ -2684,14 +2951,12 @@ if (canvas && hero) {
       rz = Math.sin(p * Math.PI) * 0.12;
       sc = lerp(1.08, 0.98, e);
     } else if (s < 11.5) {
-      // Phase 3: Romantic 3/4 view showcasing both diamond & "An ♥ Trang" inner band engraving
       const p = (s - 8.0) / 3.5;
       rx = 0.34 + Math.sin(p * Math.PI) * 0.16;
       ry = Math.sin(p * Math.PI * 2) * 0.45;
       rz = Math.cos(p * Math.PI) * 0.05;
       sc = 1.0;
     } else {
-      // Phase 4: Glide smoothly back to the diamond crown hero pose
       const p = smooth((s - 11.5) / 2.5);
       rx = lerp(0.34, 1.12, p);
       ry = 0;
@@ -2702,8 +2967,8 @@ if (canvas && hero) {
     pivot.rotation.set(rx, ry, rz);
     pivot.scale.setScalar(sc);
     pivot.position.y = Math.sin(t * 0.0015) * 0.05;
+    diamondMat.uniforms.uTime.value = t * 0.001;
 
-    // Orbit sparkle light continuously so every facet catches brilliant glints
     const a = t * 0.0018;
     glintLight.position.set(Math.cos(a) * 3.0, 2.2 + Math.sin(a * 0.8) * 1.1, 3.8);
 
