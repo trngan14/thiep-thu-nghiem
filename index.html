@@ -1680,70 +1680,86 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .scene.g2-open .g2-stage .gcw{animation:gcIn .6s 1.5s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
 .g2-stage .gcw{position:relative;z-index:2;opacity:0;pointer-events:none}
 .mono path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.mono{clip-path:inset(0 100% 0 0);animation:atWipe 2.2s cubic-bezier(.4,0,.2,1) .5s forwards}@keyframes atWipe{to{clip-path:inset(0 0 0 0)}}.cu-emblem .ring .cu-at{width:78%;height:78%;filter:drop-shadow(0 0 8px rgba(255,214,140,.55))}
-/* ===================== 📍 [NHẪN 3D] TRANG MỞ MÀN VẼ NÉT -> CHUYỂN NHẪN 3D + CHỮ ===================== */
-#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;transition:opacity .65s ease}
-#sRing{min-height:100dvh;justify-content:space-between;padding:max(42px,8vh) 22px max(34px,7vh);text-align:center;position:relative;overflow:hidden;
-  background:radial-gradient(75% 52% at 50% 45%,rgba(140,26,46,.42) 0%,rgba(42,6,14,.88) 54%,rgba(12,3,6,.98) 100%)}
-#sRing .sr-halo{position:absolute;left:50%;top:45%;width:290px;height:290px;margin:-145px 0 0 -145px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,232,168,.34) 0%,rgba(224,187,117,.12) 45%,transparent 72%);
-  animation:srPulse 3.4s ease-in-out infinite}
-@keyframes srPulse{0%,100%{transform:scale(.92);opacity:.72}50%{transform:scale(1.1);opacity:1}}
-#sRing .sr-top{position:relative;z-index:2;opacity:0;transform:translateY(-14px);animation:srUp .9s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
-#sRing .sr-top small{display:block;font:500 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#e0bb75}
-#sRing .sr-top b{display:inline-block;margin-top:6px;font:600 13px var(--serif);letter-spacing:.26em;color:#fff3cf;padding:4px 14px;border-top:1px solid rgba(224,187,117,.45);border-bottom:1px solid rgba(224,187,117,.45)}
+/* ===================== 📍 [NHẪN 3D] SLIDE 0 MỞ MÀN NHẪN 3D HIỆN ĐẠI (CHỈ CHẠY Ở SLIDE 0 -> 0% LAG) ===================== */
+#sRing{min-height:100dvh;justify-content:space-between;padding:max(44px,8vh) 20px max(32px,6.5vh);text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(68% 52% at 50% 48%,#8a1034 0%,#4a081d 46%,#18030a 84%,#0c0105 100%)}
+#sRing:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 22% 28%,rgba(255,255,255,.55) 0 1.2px,transparent 2px),
+             radial-gradient(circle at 78% 24%,rgba(255,240,200,.65) 0 1.4px,transparent 2.4px),
+             radial-gradient(circle at 16% 68%,rgba(255,255,255,.45) 0 1px,transparent 2px),
+             radial-gradient(circle at 86% 62%,rgba(220,245,255,.65) 0 1.5px,transparent 2.6px),
+             radial-gradient(circle at 65% 78%,rgba(255,235,190,.5) 0 1.1px,transparent 2px);
+  animation:srStars 4s ease-in-out infinite alternate}
+@keyframes srStars{from{opacity:.55}to{opacity:1}}
+#sRing .sr-halo{position:absolute;left:50%;top:49%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(210,244,255,.26) 0%,rgba(255,150,185,.14) 44%,transparent 72%);
+  animation:srPulse 3.6s ease-in-out infinite}
+@keyframes srPulse{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.08);opacity:1}}
+#sRing .sr-top{position:relative;z-index:3;opacity:0;transform:translateY(-12px);animation:srUp .85s cubic-bezier(.2,.8,.2,1) .35s forwards}
+#sRing .sr-top small{display:block;font:500 10.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,236,210,.88)}
+#sRing .sr-top h1{margin-top:8px;font:600 clamp(30px,8.5vw,44px)/1.15 var(--serif);color:#ffffff;letter-spacing:.02em;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+#sRing .sr-top h1 i{font-style:italic;color:#f6dc9a;font-weight:400;margin:0 4px}
 
-/* Khung vẽ nét SVG nhẫn kim cương -> mờ dần khi chuyển sang nhẫn 3D thật */
-#sRing .sr-stage{position:relative;width:240px;height:240px;display:grid;place-items:center;margin:auto;z-index:2}
-#sRing .sr-sketch{width:220px;height:220px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,220,140,.55));transition:opacity .75s ease,transform .75s ease}
-#sRing.morphed .sr-sketch{opacity:0;transform:scale(1.06)}
-#sRing .sr-sketch .sk{fill:none;stroke:url(#skGold);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw var(--d,1.2s) cubic-bezier(.4,0,.2,1) var(--dl,0s) forwards}
+/* Khung sân khấu nhẫn 3D + nét vẽ chuyển hóa */
+#sRing .sr-stage{position:relative;width:min(340px,92vw);height:min(280px,42dvh);display:grid;place-items:center;margin:auto;z-index:3}
+#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform:scale(.86);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+#sRing.morphed #ring3d{opacity:1;transform:scale(1)}
+#sRing .sr-sketch{width:230px;height:180px;overflow:visible;filter:drop-shadow(0 0 12px rgba(210,245,255,.65));transition:opacity .7s ease,transform .7s ease;position:relative;z-index:2}
+#sRing.morphed .sr-sketch{opacity:0;transform:scale(1.08)}
+#sRing .sr-sketch .sk{fill:none;stroke:url(#skSilver);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw var(--d,1s) cubic-bezier(.4,0,.2,1) var(--dl,0s) forwards}
 @keyframes skDraw{to{stroke-dashoffset:0}}
-#sRing .sr-morph{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,#fff9e6 0%,rgba(255,224,140,.7) 26%,rgba(224,187,117,.18) 52%,transparent 72%);opacity:0;transform:scale(.2)}
-#sRing.morphed .sr-morph{animation:srMorph 1.15s cubic-bezier(.15,.9,.2,1) forwards}
-@keyframes srMorph{0%{opacity:0;transform:scale(.2)}28%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.55)}}
+#sRing .sr-morph{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;z-index:4;
+  background:radial-gradient(circle,#ffffff 0%,rgba(215,248,255,.8) 24%,rgba(255,224,160,.22) 52%,transparent 72%);opacity:0;transform:scale(.18)}
+#sRing.morphed .sr-morph{animation:srMorph 1.1s cubic-bezier(.15,.9,.2,1) forwards}
+@keyframes srMorph{0%{opacity:0;transform:scale(.18)}26%{opacity:1;transform:scale(1.22)}100%{opacity:0;transform:scale(1.5)}}
+/* Tia lấp lánh kim cương trên đỉnh nhẫn */
+#sRing .sr-glint{position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;z-index:5;opacity:0}
+#sRing.morphed .sr-glint{animation:srGlint 3.2s ease-in-out 1.2s infinite}
+#sRing .sr-glint:before,#sRing .sr-glint:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#ffffff 45%,#d8f6ff 55%,transparent);border-radius:999px;box-shadow:0 0 12px #bdeeff}
+#sRing .sr-glint:before{width:34px;height:2px;margin:-1px 0 0 -17px}
+#sRing .sr-glint:after{width:2px;height:34px;margin:-17px 0 0 -1px;background:linear-gradient(180deg,transparent,#ffffff 45%,#d8f6ff 55%,transparent)}
+@keyframes srGlint{0%,62%,100%{opacity:0;transform:scale(.3) rotate(0deg)}76%{opacity:1;transform:scale(1.15) rotate(25deg)}88%{opacity:.2;transform:scale(.5) rotate(45deg)}}
 
-#sRing .sr-bot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
-#sRing .sr-names{font:400 clamp(34px,9.5vw,48px)/1.18 'Great Vibes','Playfair Display',serif;
-  background:linear-gradient(110deg,#e0bb75 15%,#fff6d6 45%,#f6dc9a 65%,#c9973f 90%);background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  opacity:0;transform:translateY(16px);animation:srUp .95s cubic-bezier(.2,.8,.2,1) 1.75s forwards,gbFoil 4.5s linear 2.2s infinite}
-#sRing .sr-sub{font:400 12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(248,242,228,.82);
-  opacity:0;transform:translateY(12px);animation:srUp .85s ease 2.05s forwards}
-#sRing .sr-cue{margin-top:8px;padding:7px 18px;border-radius:30px;border:1px solid rgba(224,187,117,.5);background:rgba(42,6,14,.55);
-  color:#f6dc9a;font:500 11.5px var(--sans);letter-spacing:.08em;cursor:pointer;
-  opacity:0;animation:srUp .8s ease 2.35s forwards,srBob 2.2s ease-in-out 3.1s infinite}
+#sRing .sr-bot{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
+#sRing .sr-quote{font:italic 400 13.5px/1.45 var(--serif);color:rgba(255,244,230,.92);opacity:0;transform:translateY(12px);animation:srUp .85s ease 1.15s forwards}
+#sRing .sr-date{display:flex;align-items:center;gap:14px;font:600 22px/1 var(--serif);letter-spacing:.18em;color:#ffffff;opacity:0;transform:translateY(12px);animation:srUp .85s ease 1.35s forwards}
+#sRing .sr-date i{width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,230,190,.75),transparent)}
+#sRing .sr-cue{margin-top:6px;padding:6px 16px;border-radius:30px;border:1px solid rgba(255,230,190,.35);background:rgba(25,4,10,.45);
+  color:rgba(255,240,215,.9);font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  opacity:0;animation:srUp .8s ease 1.6s forwards,srBob 2.2s ease-in-out 2.4s infinite}
 @keyframes srUp{to{opacity:1;transform:none}}
 @keyframes srBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* Tinh chỉnh nhẹ trang bìa để dòng gợi ý không đè lên icon */
-.scene[data-i="0"] .card.cov{margin-bottom:28px}
+.scene[data-i="0"] .card.cov{margin-bottom:24px}
 .scene[data-i="0"] .gbox{padding:8px 12px;margin:8px auto 2px}
 .scene[data-i="0"] .hint{position:relative;bottom:auto;margin-top:10px}
 
-/* Lóe sáng rực rỡ khi nhẫn 3D bay vào ngón tay cô dâu ở ảnh Hạ Long */
-#ringFlash{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:46;opacity:0}
-#ringFlash.boom{opacity:1}
-#ringFlash .rf-c{position:absolute;left:-75px;top:-75px;width:150px;height:150px;border-radius:50%;
-  background:radial-gradient(circle,#ffffff 0%,#fff4c8 22%,rgba(255,212,112,.68) 46%,transparent 72%);transform:scale(0);opacity:0}
-#ringFlash.boom .rf-c{animation:rfCore 1.35s cubic-bezier(.15,.9,.2,1) forwards}
-@keyframes rfCore{0%{transform:scale(0);opacity:0}18%{transform:scale(1.35);opacity:1}55%{transform:scale(.85);opacity:.85}100%{transform:scale(.3);opacity:0}}
-#ringFlash .rf-st{position:absolute;left:-110px;top:-110px;width:220px;height:220px;opacity:0;transform:scale(0) rotate(0deg)}
-#ringFlash .rf-st:before,#ringFlash .rf-st:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff8dc 38%,#ffffff 50%,#fff8dc 62%,transparent);border-radius:999px}
-#ringFlash .rf-st:before{width:220px;height:4px;margin:-2px 0 0 -110px;box-shadow:0 0 18px #ffe49c}
-#ringFlash .rf-st:after{width:4px;height:220px;margin:-110px 0 0 -2px;background:linear-gradient(180deg,transparent,#fff8dc 38%,#ffffff 50%,#fff8dc 62%,transparent);box-shadow:0 0 18px #ffe49c}
-#ringFlash.boom .rf-st{animation:rfStar 1.45s cubic-bezier(.15,.9,.2,1) forwards}
-@keyframes rfStar{0%{transform:scale(0) rotate(-25deg);opacity:0}20%{transform:scale(1.15) rotate(8deg);opacity:1}60%{transform:scale(.95) rotate(22deg);opacity:.9}100%{transform:scale(.2) rotate(45deg);opacity:0}}
-#ringFlash .rf-w{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,234,170,.9);transform:scale(.05);opacity:0}
-#ringFlash.boom .rf-w{animation:rfWave 1.2s ease-out forwards}
-#ringFlash.boom .rf-w.w2{animation-delay:.18s}
-@keyframes rfWave{0%{transform:scale(.05);opacity:1}100%{transform:scale(1.35);opacity:0}}
-#ringFlash .rf-tw{position:absolute;left:-14px;top:-14px;width:28px;height:28px;opacity:0;transition:opacity .5s}
-#ringFlash.glint .rf-tw{opacity:1;animation:rfGlint 2.2s ease-in-out infinite}
-#ringFlash .rf-tw:before,#ringFlash .rf-tw:after{content:"";position:absolute;left:50%;top:50%;background:#fff8dc;box-shadow:0 0 8px #ffd778;border-radius:999px}
-#ringFlash .rf-tw:before{width:26px;height:2px;margin:-1px 0 0 -13px}
-#ringFlash .rf-tw:after{width:2px;height:26px;margin:-13px 0 0 -1px}
-@keyframes rfGlint{0%,100%{transform:scale(.65) rotate(0deg);opacity:.65}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
+/* ===================== 📍 [CẦU HÔN] KHUNG ẢNH HẠ LONG HIỆN LÊN MƯỢT SAU PHÁO HOA ===================== */
+.prop-card{position:absolute;left:50%;top:50%;z-index:12;width:min(290px,78vw);
+  transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;
+  transition:opacity .95s cubic-bezier(.2,.8,.2,1),transform .95s cubic-bezier(.16,1,.3,1);
+  padding:9px 9px 13px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(46,8,18,.88),rgba(20,5,12,.92));
+  border:1px solid rgba(224,187,117,.75);
+  box-shadow:0 0 0 1px rgba(255,244,205,.25) inset,0 22px 54px rgba(0,0,0,.68),0 0 38px rgba(224,187,117,.24)}
+.prop-card.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.prop-card .pc-img{position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;max-height:54dvh;background:#1a060c}
+.prop-card .pc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+.prop-card.show .pc-img img{transform:scale(1.04)}
+.prop-card .pc-glint{position:absolute;left:47.5%;top:56%;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;animation:srGlint 2.6s ease-in-out infinite}
+.prop-card .pc-glint:before,.prop-card .pc-glint:after{content:"";position:absolute;left:50%;top:50%;background:#fff8dc;box-shadow:0 0 10px #ffd97d;border-radius:999px}
+.prop-card .pc-glint:before{width:28px;height:2px;margin:-1px 0 0 -14px}
+.prop-card .pc-glint:after{width:2px;height:28px;margin:-14px 0 0 -1px}
+.prop-card .pc-cap{margin-top:9px;text-align:center}
+.prop-card .pc-cap b{display:block;font:600 14.5px var(--serif);color:#fff3cf;letter-spacing:.04em}
+.prop-card .pc-cap small{display:block;margin-top:2px;font:400 11px var(--sans);color:rgba(246,220,154,.85)}
+.prop-card .pc-x{position:absolute;top:14px;right:14px;z-index:4;width:28px;height:28px;border-radius:50%;border:1px solid rgba(224,187,117,.65);
+  background:rgba(22,5,10,.72);color:#fff3cf;font:600 13px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.prop-reopen{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:11;padding:7px 16px;border-radius:30px;
+  border:1px solid rgba(224,187,117,.6);background:rgba(26,6,12,.72);color:#f6dc9a;font:500 11.5px var(--sans);cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .4s}
+.prop-reopen.on{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -1804,45 +1820,41 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
      Nên dùng mp3 128kbps, dưới 4MB (nhạc cắt khoảng 2-3 phút, tự lặp lại). Nút loa nằm ở góc trên bên phải.
      Trình duyệt chặn tự phát nhạc, nên nhạc bắt đầu ngay khi khách CHẠM/CLICK lần đầu vào thiệp. -->
 <audio id="bgm" src="https://trngan14.github.io/thiep-cuoi/audio/nhac-cuoi.mp3?v=2" loop preload="metadata"></audio>
-<button class="nav sound" id="snd" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w w2" d="M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><span class="sndhint" id="sndhint">Chạm để bật nhạc ♪</span>
 <nav class="dots" id="dots" aria-label="Các phần của thiệp"></nav>
 
-<!-- 📍 [NHẪN 3D] Canvas WebGL nhẫn 3D + Hiệu ứng lóe sáng tay cô dâu -->
-<canvas id="ring3d" aria-hidden="true"></canvas>
-<div id="ringFlash" aria-hidden="true"><i class="rf-c"></i><i class="rf-st"></i><i class="rf-w"></i><i class="rf-w w2"></i><i class="rf-tw"></i></div>
 <div class="hero-light"></div>
 <main id="stage">
-<!-- 0 Opening 3D Ring (Vẽ nét -> chuyển thành nhẫn 3D + chữ, kéo xuống sang trang bìa) -->
+<!-- 0 Opening 3D Ring (Chỉ hiện ở slide đầu: vẽ nét -> chuyển thành nhẫn 3D Bạch kim & Kim cương lấp lánh) -->
 <section class="scene active" id="sRing" data-i="ring">
   <div class="sr-halo"></div>
   <div class="sr-top">
-    <small>Save The Date · 20.12.2026</small>
-    <b>THIỆP MỜI CƯỚI</b>
+    <small>LỄ THÀNH HÔN</small>
+    <h1>Trọng An <i>&amp;</i> Thu Trang</h1>
   </div>
   <div class="sr-stage">
     <div class="sr-morph"></div>
-    <svg class="sr-sketch" viewBox="0 0 220 220" aria-hidden="true">
+    <canvas id="ring3d" aria-hidden="true"></canvas>
+    <div class="sr-glint" aria-hidden="true"></div>
+    <svg class="sr-sketch" viewBox="0 0 230 180" aria-hidden="true">
       <defs>
-        <linearGradient id="skGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff8dc"/>
-          <stop offset="50%" stop-color="#e0bb75"/>
+        <linearGradient id="skSilver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#c8f0ff"/>
           <stop offset="100%" stop-color="#f6dc9a"/>
         </linearGradient>
       </defs>
-      <!-- Vòng thân nhẫn nét vẽ tay -->
-      <ellipse class="sk" pathLength="1" cx="110" cy="130" rx="64" ry="58" stroke-width="2.2" style="--d:1.1s;--dl:.1s"/>
-      <ellipse class="sk" pathLength="1" cx="110" cy="132" rx="55" ry="49" stroke-width="1.3" opacity=".8" style="--d:1s;--dl:.25s"/>
-      <!-- Ổ chấu & viên kim cương phía trên -->
-      <path class="sk" pathLength="1" d="M84 62 L96 44 L124 44 L136 62 L110 86 Z" stroke-width="2" style="--d:.85s;--dl:.55s"/>
-      <path class="sk" pathLength="1" d="M84 62 L136 62 M96 44 L103 62 L110 86 M124 44 L117 62 L110 86 M103 62 L110 44 L117 62" stroke-width="1.15" opacity=".85" style="--d:.75s;--dl:.75s"/>
-      <!-- Tia sáng phác thảo quanh kim cương -->
-      <path class="sk" pathLength="1" d="M110 18 L110 32 M64 42 L74 50 M156 42 L146 50 M56 76 L68 74 M164 76 L152 74" stroke-width="1.4" opacity=".85" style="--d:.5s;--dl:1.05s"/>
+      <!-- Thân nhẫn đặt ngang kiểu mẫu hiện đại -->
+      <ellipse class="sk" pathLength="1" cx="115" cy="108" rx="92" ry="34" stroke-width="2" style="--d:.95s;--dl:.05s"/>
+      <ellipse class="sk" pathLength="1" cx="115" cy="112" rx="76" ry="24" stroke-width="1.2" opacity=".78" style="--d:.85s;--dl:.18s"/>
+      <!-- Viên kim cương chủ ở chính giữa -->
+      <polygon class="sk" pathLength="1" points="115,34 146,56 146,92 115,114 84,92 84,56" stroke-width="2" style="--d:.8s;--dl:.35s"/>
+      <path class="sk" pathLength="1" d="M115 34 L115 114 M84 56 L146 92 M146 56 L84 92 M98 52 L132 52 L138 74 L132 96 L98 96 L92 74 Z" stroke-width="1.1" opacity=".82" style="--d:.7s;--dl:.55s"/>
     </svg>
   </div>
   <div class="sr-bot">
-    <div class="sr-names">Trọng An &amp; Thu Trang</div>
-    <div class="sr-sub">Lời hẹn ước trăm năm</div>
-    <button type="button" class="sr-cue" onclick="go(1)">Vuốt lên để mở thiệp ⌄</button>
+    <div class="sr-quote">Từ khoảnh khắc này, đến mãi về sau.</div>
+    <div class="sr-date"><i></i><span>20 · 12 · 26</span><i></i></div>
+    <button type="button" class="sr-cue" onclick="go(1)">Cuộn xuống ⌄</button>
   </div>
 </section>
 <!-- 1 Cover -->
@@ -1879,41 +1891,6 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
   </div>
 </section>
 
-<section class="story" id="sA" style="display:none" aria-hidden="true" data-st="A"></section>
-<!-- 📍 [ẢNH] [TÊN] HÀNH TRÌNH THANH XUÂN: CON ĐƯỜNG BÊN TRÁI, ẢNH BÊN PHẢI. 5 điểm đến = 5 khối <figure class="jr-photo"> bên dưới:
-     - Đổi TÊN địa điểm: sửa chữ trong thẻ b (và nhớ sửa luôn tên trong thẻ img: alt).
-     - Đổi ẢNH THẬT: sửa đường dẫn trong src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-0N.jpg" (ảnh dọc hay ngang đều được, tên file không dấu).
-     - Đổi MÀU vầng sáng của điểm đó: sửa bộ 3 số R,G,B trong style="..." (chữ c). Chưa có ảnh thì hiện khung chờ có tên file gợi ý. -->
-<section class="scene story night" id="sB" data-st="B">
-<!-- 📍 [HIỆU ỨNG] CUỘN DỌC LIÊN TỤC: khung .stick đứng yên (sticky) trong lúc khách cuộn qua 5 điểm đến; mỗi thẻ .jr-s là 1 cột mốc, cuộn tới đâu thì điểm đến đó sáng lên (IntersectionObserver). -->
-<div class="stick">
-<div class="hj-bg"><i></i><i class="r2"></i></div><div class="hj-tint"></div>
-<div class="jr-wrap">
- <div class="jr-road" id="jrRoad">
-  <svg id="jrSvg" aria-hidden="true"><defs><linearGradient id="jrGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6b88"/></linearGradient></defs>
-   <path class="jr-p jr-case"/><path class="jr-p jr-surf"/><path class="jr-p jr-dash"/><path class="jr-p jr-lit" id="jrLit"/></svg>
- <button type="button" class="jr-ms" aria-label="Điểm đến 1"></button>
- <button type="button" class="jr-ms" aria-label="Điểm đến 2"></button>
- <button type="button" class="jr-ms" aria-label="Điểm đến 3"></button>
- <button type="button" class="jr-ms" aria-label="Điểm đến 4"></button>
- <button type="button" class="jr-ms" aria-label="Điểm đến 5"></button>
- <div class="jr-cur" id="jrCur"><div class="in"></div></div><div class="jr-fx" id="jrFx"></div>
- </div>
- <div class="jr-stage">
-<!-- 📍 [ẢNH] ĐIỂM ĐẾN 01: tên ở thẻ b, ảnh ở src bên dưới -->
-  <figure class="jr-photo" style="--c:255,190,130"><div class="ph-in" data-file="hanhtrinh-01.jpg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-01.jpg" alt="Trường học" decoding="async" onerror="this.remove()"><i class="stk"></i><figcaption><b>Trường học</b></figcaption></div><i class="ln t"></i><i class="ln r"></i><i class="ln b"></i><i class="ln l"></i><i class="hd"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i></figure>
-<!-- 📍 [ẢNH] ĐIỂM ĐẾN 02: tên ở thẻ b, ảnh ở src bên dưới -->
-  <figure class="jr-photo" style="--c:130,200,110"><div class="ph-in" data-file="hanhtrinh-02.jpg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-02.jpg" alt="Sapa" decoding="async" onerror="this.remove()"><i class="stk"></i><figcaption><b>Sapa</b></figcaption></div><i class="ln t"></i><i class="ln r"></i><i class="ln b"></i><i class="ln l"></i><i class="hd"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i></figure>
-<!-- 📍 [ẢNH] ĐIỂM ĐẾN 03: tên ở thẻ b, ảnh ở src bên dưới -->
-  <figure class="jr-photo" style="--c:255,150,110"><div class="ph-in" data-file="hanhtrinh-03.jpg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-03.jpg" alt="Đà Nẵng" decoding="async" onerror="this.remove()"><i class="stk"></i><figcaption><b>Đà Nẵng</b></figcaption></div><i class="ln t"></i><i class="ln r"></i><i class="ln b"></i><i class="ln l"></i><i class="hd"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i></figure>
-<!-- 📍 [ẢNH] ĐIỂM ĐẾN 04: tên ở thẻ b, ảnh ở src bên dưới -->
-  <figure class="jr-photo" style="--c:240,150,190"><div class="ph-in" data-file="hanhtrinh-04.jpg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-04.jpg" alt="Huế" decoding="async" onerror="this.remove()"><i class="stk"></i><figcaption><b>Huế</b></figcaption></div><i class="ln t"></i><i class="ln r"></i><i class="ln b"></i><i class="ln l"></i><i class="hd"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i></figure>
-<!-- 📍 [ẢNH] ĐIỂM ĐẾN 05: tên ở thẻ b, ảnh ở src bên dưới -->
-  <figure class="jr-photo" style="--c:90,200,220"><div class="ph-in" data-file="hanhtrinh-05.jpg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-05.jpg" alt="Hạ Long" decoding="async" onerror="this.remove()"><i class="stk"></i><figcaption><b>Hạ Long</b></figcaption></div><i class="ln t"></i><i class="ln r"></i><i class="ln b"></i><i class="ln l"></i><i class="hd"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i></figure>
- </div>
-</div>
-</div><i class="jr-s" data-i="0" style="--i:0" aria-hidden="true"></i><i class="jr-s" data-i="1" style="--i:1" aria-hidden="true"></i><i class="jr-s" data-i="2" style="--i:2" aria-hidden="true"></i><i class="jr-s" data-i="3" style="--i:3" aria-hidden="true"></i><i class="jr-s" data-i="4" style="--i:4" aria-hidden="true"></i>
-</section>
 <section class="scene story" id="sC" data-st="C"></section>
 <!-- 📍 [TÊN] BỘ SƯU TẬP ẢNH: sửa tiêu đề ngay bên dưới. 10 ảnh nằm trong các thẻ figure phía dưới. -->
 <section class="scene gal gscroll" id="sGal" data-g="0">
@@ -2262,7 +2239,7 @@ function after(fw){window.deepKick&&deepKick();app.classList.toggle('calm',scene
  mini.style.left=cur/(scenes.length-1)*100+'%'}
 const cd=[...Array(9)].map((_,i)=>({x:i,h:20+Math.random()*50,up:Math.random()>.4}));
 let lT=0,crT=-999,CRr=null,CAr=null,fwOn=0;
-(function loop(t){if(document.hidden||fwOn||(LITE&&t-lT<33)){requestAnimationFrame(loop);return}lT=t;cx.clearRect(0,0,W,H);
+(function loop(t){if(document.hidden||fwOn||cur===0||(LITE&&t-lT<33)){requestAnimationFrame(loop);return}lT=t;cx.clearRect(0,0,W,H);
  cd.forEach((k,i)=>{const bx=W*.06+i*(W*.105),bh=k.h+Math.sin(t/900+i)*8;cx.globalAlpha=.12;cx.fillStyle=k.up?'#e0bb75':'#c4364a';cx.fillRect(bx,H-60-bh-i*14,5,bh);cx.fillRect(bx+2,H-70-bh-i*14,1,bh+20)});
  cx.shadowBlur=0;pet.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.w+=.02)*.6;p.r+=.02;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.65;cx.fillStyle='#ff9ebb';cx.beginPath();cx.ellipse(0,0,p.s,p.s*.5,0,0,7);cx.fill();cx.restore()});
  if(drv){if(t-crT>90){crT=t;CRr=$('#car').getBoundingClientRect();CAr=app.getBoundingClientRect()}const r=CRr,a=CAr;for(let k=0;k<3;k++)mk(back?r.right-a.left-30:r.left-a.left+30,r.top-a.top+r.height*.52,2)}
@@ -2300,127 +2277,13 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 $$('.arch').forEach((e,i)=>{const s=[CFG.photoA,CFG.photoB][i];if(s){const im=new Image();im.onload=()=>{e.innerHTML='';e.style.backgroundImage='url('+s+')';e.textContent=''};im.src=s}});
 $$('svg.ic').forEach(e=>{const n=e.querySelector('use').getAttribute('href').slice(3);e.outerHTML=ICO(n,(e.getAttribute('class')||'').replace('ic','').trim())});
 $$('.hy2').forEach(e=>e.insertAdjacentHTML('afterbegin',RG));
-// ===== OUR STORY =====
-/* ===================== 📍 [ẢNH] ẢNH CHO PHẦN LOVE STORY =====================
-   Mặc định đang dùng hình vẽ SVG. Muốn thay bằng ảnh anime/ảnh thật: điền ĐƯỜNG DẪN FILE vào đúng tên bên dưới,
-   ví dụ  coupleBike:'https://trngan14.github.io/thiep-cuoi/images/story-couple-bike.png'. Có ảnh thì hình vẽ mặc định tự biến mất; để trống '' thì giữ hình vẽ.
-   Tên gợi nhớ:
-   bgSchool/bgHighSchool/bgUni = nền trường THCS/THPT/ĐHQG | coupleBike/coupleEbike/coupleHands = cặp đôi xe đạp/xe điện/nắm tay
-   bgDanang/bgSapa/bgFansipan = nền toàn màn hình | polDanang/polSapa/polFansipan = ảnh trong khung polaroid | coupleTravel = cặp đôi du lịch
-   [KÍCH THƯỚC] Ảnh nhân vật nên là PNG nền trong suốt. Ảnh nền >= 800px. Tỉ lệ khung xem CSS ".ig" (đổi contain/cover).
-   Đường dẫn sai/thiếu file thì thiệp tự giữ hình vẽ mặc định. */
-const IMG={ // Điền ảnh vào đây (chuỗi data:image/... hoặc đường dẫn). Để trống = hiện khung chờ có tên file gợi ý
- bgSchool:'',bgHighSchool:'',bgUni:'',coupleBike:'',coupleEbike:'',coupleHands:'',skyline:'',hills:'',trees:'',
- bgDanang:'',bgSapa:'',bgFansipan:'',bgTruong:'',bgHue:'',polDanang:'',polSapa:'',polFansipan:'',coupleTravel:''};
-const EY=x=>'<g transform="translate('+x+' 3)"><ellipse rx="4.600" ry="5.600" fill="url(#iris)"/><ellipse rx="2.200" ry="3.200" cy="1" fill="#140a08"/><circle cx="-1.600" cy="-2" r="1.700" fill="#fff"/><circle cx="1.500" cy="2.200" r=".8" fill="#fff" opacity=".85"/><path d="M-5.500-3.500Q0-8 5.500-3.500" stroke="#1c1212" stroke-width="1.700" fill="none" stroke-linecap="round"/></g>';
-const HI='<path d="M-13-16Q-5-22 5-20" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>';
-const CB=(x,y,g,c,s,ex)=>{const m=g=='m';return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')">'+(m?'':'<path d="M-20-2C-25 14-21 32-14 36L-9 22H9L14 36C21 32 25 14 20-2z" fill="url(#hairD)"/>')+'<rect x="-11.500" y="16" width="23" height="21" rx="8.500" fill="'+c+'"/><ellipse rx="19.500" ry="18" fill="url(#skin)"/>'+(m?'<path d="M-20 0C-23-25 23-27 20 0C17-8 11-12 7-9C4-14-4-14-7-9C-11-12-17-8-20 0zM-6-21L-1-31L4-22L10-28L11-18z" fill="url(#hairD)"/>':'<path d="M-20 0C-23-26 23-26 20 0C16-10 8-14 0-11C-8-14-16-10-20 0z" fill="url(#hairD)"/><path d="M17-8l8-5v10zM17-8l-2-7 8 3z" fill="#ff6f91"/>')+HI+EY(-8)+EY(8)+'<ellipse cx="-13" cy="9" rx="3.500" ry="2.200" fill="#ff8fa3" opacity=".6"/><ellipse cx="13" cy="9" rx="3.500" ry="2.200" fill="#ff8fa3" opacity=".6"/><path d="M-2.500 11q2.500 3 5 0" stroke="#8a3b34" stroke-width="1.400" fill="none" stroke-linecap="round"/>'+(ex||'')+'</g>'};
-const LS=(d,c)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-const SK='#ffdcc2',NV='#2c3e75',SH=(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="6" ry="3.200" fill="#fff" stroke="#c9c9d6"/>';
+// ===== OUR STORY (Cảnh Lời cầu hôn) =====
 const GR=(id,a,b,v)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="'+(v?1:0)+'"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
-const BGS=['<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s1','#ff9a6b','#ffe0a8',1)+GR('s2','#ff9f7a','#1f7fa8',1)+'</defs><rect width="420" height="640" fill="url(#s1)"/><circle cx="300" cy="270" r="76" fill="#fff3c0" opacity=".45"/><circle cx="300" cy="270" r="38" fill="#fff8de"/><path d="M190 340Q300 250 420 304V344H190z" fill="#7a5a7a" opacity=".65"/><rect y="340" width="420" height="300" fill="url(#s2)"/><path d="M230 352h130M250 366h90M262 382h66M244 400h100" stroke="#fff6d0" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>',
-'<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMax slice"><defs>'+GR('s3','#cfe8ff','#fdf1c8',1)+'</defs><rect width="420" height="640" fill="url(#s3)"/><path d="M0 330L90 230L170 310L260 200L420 340V640H0z" fill="#8fb7d8"/><path d="M0 390Q120 330 240 392T420 370V640H0z" fill="#9bd36a"/><path d="M0 450Q120 390 240 452T420 430V640H0z" fill="#6fb857"/><path d="M0 520Q120 460 240 522T420 500V640H0z" fill="#d6cf6a"/><path d="M0 590Q120 540 240 592T420 572V640H0z" fill="#4e9b4a"/></svg>'];
-const TRAVEL='<svg viewBox="0 0 210 200"><ellipse cx="105" cy="192" rx="80" ry="6" fill="rgba(0,0,0,.22)"/><rect x="36" y="86" width="26" height="36" rx="10" fill="#f4a23a"/>'+LS('M72 132V172M88 132V172M126 132V172M142 132V172',NV)+SH(72,176)+SH(88,176)+SH(126,176)+SH(142,176)+'<path d="M112 120L156 120L164 150L104 150z" fill="#ff9db0"/>'+CB(76,70,'m','#2a6fb5',1.500,'<path d="M-17-8C-16-24 16-24 17-8z" fill="#2a6fb5"/><path d="M8-8h16" stroke="#2a6fb5" stroke-width="4" stroke-linecap="round"/>')+CB(138,74,'f','#ffc2d1',1.500,'<ellipse cx="0" cy="-12" rx="25" ry="6" fill="#f4d58a"/><path d="M-14-12Q0-30 14-12z" fill="#f4d58a"/><path d="M-14-13H14" stroke="#e5547a" stroke-width="3"/>')+'<path d="M96 120Q108 138 124 122" stroke="'+SK+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 112L42 84" stroke="'+SK+'" stroke-width="6" stroke-linecap="round"/><circle cx="41" cy="82" r="5" fill="'+SK+'"/><path class="hr" d="M108 100c-5-8-15 0-7 8l7 7 7-7c8-8-2-16-7-8z" fill="#ff5a79"/></svg>';
-const IG=(k,label,c,svg)=>'<div class="ig '+(c||'')+(svg?' art':'')+'" data-k="'+k+'" data-label="'+label+'">'+(svg||'')+'</div>';
-const capH=(n,t)=>'<div class="cap"><small>OUR STORY · '+n+'/3</small><b class="sec-title">'+t+'</b><em></em></div>';
-/* ===================== 📍 [HIỆU ỨNG] HÀNH TRÌNH THANH XUÂN: CON TRỎ CHẠY DỌC ĐƯỜNG =====================
-   - Con đường được TÍNH từ kích thước thật của khung (hàm jrLayout) nên luôn uốn lượn đẹp trên cả máy tính lẫn điện thoại.
-   - Muốn con trỏ chạy chậm/nhanh: sửa số 2.2 (mili giây trên mỗi px) trong hjGo. Thời gian dừng ở mỗi điểm: HJ.hold.
-   - Tên điểm đến + ảnh nằm trong HTML (tìm "ĐIỂM ĐẾN 01"). Hình minh họa tròn ở mỗi mốc vẽ bằng SVG (HJART); muốn dùng hình của bạn: điền const IMG (bgDanang, bgSapa, bgFansipan, bgDiem4, bgHaLong). */
-const BG4='<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice"><defs>'+GR('s5','#ff9eb5','#ffe9b8',1)+GR('s5b','#ff5f6d','#ffc371',1)+'</defs><rect width="420" height="640" fill="url(#s5)"/><circle cx="110" cy="250" r="60" fill="#fff3c0" opacity=".55"/><circle cx="110" cy="250" r="34" fill="#fff8de"/><path d="M0 400Q90 330 190 390T420 350V640H0z" fill="#c97b9b"/><path d="M0 470Q120 410 240 470T420 440V640H0z" fill="#a65d86"/>'
- +'<g transform="translate(300 170)"><path d="M0 0C-52 0-60 70-18 104H18C60 70 52 0 0 0z" fill="url(#s5b)"/><path d="M0 0C-18 20-22 70-8 104H8C22 70 18 20 0 0z" fill="#fff3c0" opacity=".75"/><rect x="-12" y="112" width="24" height="16" rx="3" fill="#8b5a33"/></g></svg>';
-const BG5='<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice"><defs>'+GR('s6','#8fd6f0','#fff3d0',1)+GR('s6s','#3aa6c4','#1d6f97',1)+'</defs><rect width="420" height="640" fill="url(#s6)"/><circle cx="320" cy="180" r="44" fill="#fff6d0" opacity=".9"/><rect y="340" width="420" height="300" fill="url(#s6s)"/>'
- +'<path d="M10 350Q34 220 92 244Q124 180 160 350z" fill="#2f7a6a"/><path d="M170 350Q204 250 250 278Q286 196 340 350z" fill="#2a6a5c"/><path d="M300 350Q344 270 396 300L420 350z" fill="#3b8a72"/>'
- +'<g transform="translate(110 440)"><path d="M0 0h110l-14 24h-82z" fill="#8b4a2b"/><path d="M56 -70v70l50-8z" fill="#fff3e0"/><path d="M56 -70v70l-34-6z" fill="#ffd9b0"/></g></svg>';
-const BGSCH='<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice"><defs>'+GR('s7','#ffb48a','#fff0d2',1)+GR('s7g','#9ad87c','#4f9f5a',1)+'</defs><rect width="420" height="640" fill="url(#s7)"/><circle cx="330" cy="170" r="48" fill="#fff6d0" opacity=".85"/><rect y="440" width="420" height="200" fill="url(#s7g)"/><path d="M178 640L204 440H236L262 640z" fill="#f2d6a0"/>'
- +'<g transform="translate(60 300)"><rect width="300" height="140" fill="#f7e4bd"/><path d="M-16 0L150 -78L316 0z" fill="#b3363f"/><rect x="124" y="58" width="52" height="82" rx="3" fill="#8b4a2b"/><rect x="26" y="40" width="46" height="44" fill="#8fc5e8"/><rect x="228" y="40" width="46" height="44" fill="#8fc5e8"/><rect x="90" y="40" width="26" height="30" fill="#8fc5e8"/><rect x="184" y="40" width="26" height="30" fill="#8fc5e8"/><path d="M150 -78V-142" stroke="#6b4a2b" stroke-width="5"/><path d="M150 -142h46v28h-46z" fill="#d9322e"/><circle cx="173" cy="-128" r="8" fill="#ffd54a"/></g>'
- +'<circle cx="46" cy="420" r="46" fill="#3f9a56"/><rect x="40" y="440" width="12" height="40" fill="#7a5230"/><circle cx="380" cy="430" r="40" fill="#4fa85a"/><rect x="374" y="445" width="12" height="40" fill="#7a5230"/></svg>';
-const BGHUE='<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice"><defs>'+GR('s8','#ff9eb5','#ffe6b8',1)+GR('s8w','#e9a0a6','#7a6aa8',1)+'</defs><rect width="420" height="640" fill="url(#s8)"/><circle cx="110" cy="210" r="52" fill="#fff3c0" opacity=".7"/><path d="M0 380Q110 300 220 370T420 340V640H0z" fill="#b97a9a"/><rect y="430" width="420" height="210" fill="url(#s8w)"/><path d="M150 440Q290 360 420 430V440z" fill="#6b3f5e"/>'
- +'<g transform="translate(270 270)"><path d="M-40 140h80v-14h-80z" fill="#6b2a2e"/><rect x="-30" y="100" width="60" height="26" fill="#d98b5f"/><path d="M-42 100L0 80L42 100z" fill="#7a2a30"/><rect x="-25" y="72" width="50" height="22" fill="#e6a273"/><path d="M-36 72L0 54L36 72z" fill="#7a2a30"/><rect x="-20" y="46" width="40" height="20" fill="#d98b5f"/><path d="M-30 46L0 30L30 46z" fill="#7a2a30"/><rect x="-15" y="22" width="30" height="16" fill="#e6a273"/><path d="M-24 22L0 8L24 22z" fill="#7a2a30"/><path d="M0 8V-18" stroke="#5a1a1e" stroke-width="3"/></g>'
- +'<path d="M50 540h120l-16 22H66z" fill="#6b3a2a"/><path d="M108 470v70l44-10z" fill="#fff3e0"/><path d="M0 590Q80 580 160 592T320 588T420 594" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/></svg>';
-const HJKEY=['bgTruong','bgSapa','bgDanang','bgHue','bgHaLong'],HJART=[BGSCH,BGS[1],BGS[0],BGHUE,BG5];
-const IBS=scenes.indexOf($('#sB')),JRD=$('#jrRoad'),JSV=$('#jrSvg'),JP=[...JSV.querySelectorAll('.jr-p')],JLIT=$('#jrLit'),JCUR=$('#jrCur'),JFX=$('#jrFx'),JMS=$$('#sB .jr-ms'),JPH=$$('#sB .jr-photo');
-JMS.forEach((b,i)=>{b.innerHTML=IG(HJKEY[i],HJKEY[i],'cover',HJART[i])+'<b>0'+(i+1)+'</b>';b.onclick=e=>{e.stopPropagation();hjGo(i)}});
-JCUR.firstChild.innerHTML=TRAVEL;
-$('#sB').insertAdjacentHTML('beforeend',capH(2,'Hành trình thanh xuân'));
-const HJ={i:0,t:0,n:5,hold:6000,last:0,L:[],tot:1,cp:0,raf:0,mv:0};
-function jrLayout(){const W=JRD.clientWidth,H=JRD.clientHeight;if(!W||!H)return;JSV.setAttribute('width',W);JSV.setAttribute('height',H);JSV.setAttribute('viewBox','0 0 '+W+' '+H);
- const f=[[.5,0],[.3,.14],[.7,.32],[.3,.5],[.7,.68],[.3,.86],[.5,1]].map(p=>[p[0]*W,p[1]*H]);
- let d='M'+f[0][0]+' '+f[0][1];for(let k=1;k<f.length;k++){const a=f[k-1],b=f[k],m=(b[1]-a[1])*.58;d+=' C'+a[0]+' '+(a[1]+m)+' '+b[0]+' '+(b[1]-m)+' '+b[0]+' '+b[1]}
- JP.forEach(p=>p.setAttribute('d',d));
- /* 📍 [HIỆU NĂNG] Đường đi tính bằng toán Bézier (bảng điểm) thay vì gọi getPointAtLength hàng nghìn lần: nhanh gấp ~100 lần, vị trí chấm mốc chính xác */
- const PX=[],PY=[],CL=[];let acc=0,segEnd=[];for(let k=1;k<f.length;k++){const A=f[k-1],B=f[k],m=(B[1]-A[1])*.58,y1=A[1]+m,y2=B[1]-m;
-  for(let n=(k==1?0:1);n<=80;n++){const t=n/80,u=1-t,x=u*u*u*A[0]+3*u*u*t*A[0]+3*u*t*t*B[0]+t*t*t*B[0],y=u*u*u*A[1]+3*u*u*t*y1+3*u*t*t*y2+t*t*t*B[1];
-   if(PX.length){acc+=Math.hypot(x-PX[PX.length-1],y-PY[PY.length-1])}PX.push(x);PY.push(y);CL.push(acc)}segEnd.push(PX.length-1)}
- const real=JP[0].getTotalLength(),sc=real/acc;HJ.tot=real;HJ.PX=PX;HJ.PY=PY;HJ.CL=CL.map(v=>v*sc);JLIT.style.strokeDasharray=HJ.tot;
- HJ.L=[];for(let i=0;i<5;i++){const w=f[i+1];HJ.L.push(HJ.CL[segEnd[i]]);JMS[i].style.left=w[0]+'px';JMS[i].style.top=w[1]+'px'}
- jrPos(HJ.cp);jrFit()}
-
-/* 📍 [ẢNH] [KHUNG] KHUNG ẢNH TỰ ÔM TỶ LỆ ẢNH THẬT (tìm: KHUNG ẢNH TỰ ÔM)
-   Mỗi ảnh được đo tỷ lệ thật (rộng/cao). Khung = ảnh vừa khít trong vùng cho phép của màn hình (không bao giờ tràn), giữ đúng tỷ lệ ảnh.
-   Ảnh dọc dài: giới hạn theo CHIỀU CAO màn hình nên luôn xem trọn ảnh không cần cuộn; tỷ lệ quá cực đoan (< 9:16 hoặc > 2.2:1) thì chỉ cắt nhẹ rìa, giữ phần mặt người.
-   Đổi giới hạn: JR_AR_MIN / JR_AR_MAX bên dưới. */
-const JR_AR_MIN=.5625,JR_AR_MAX=2.2;
-/* 📍 [ẢNH] Mỗi <figure class="jr-photo"> có thể khai báo thêm: data-ratio="3/4" (tỷ lệ ảnh, để khung đúng ngay trước khi ảnh tải xong) và data-focus="50% 20%" (phần ảnh được giữ lại khi phải cắt) */
-function jrNat(f){const im=f.querySelector('img');if(im&&im.naturalWidth>0)return im.naturalWidth/im.naturalHeight;const d=(f.dataset.ratio||'').split('/');const v=d.length>1?(+d[0])/(+d[1]):+d[0];return v>0?v:0}
-function jrAR(f){const n=jrNat(f);return n?Math.max(JR_AR_MIN,Math.min(JR_AR_MAX,n)):4/3}
-function jrFit(){const st=$('#sB .jr-stage');if(!st)return;const W=st.clientWidth,H=st.clientHeight;if(W<40||H<40)return;const pad=innerWidth>=900?14:11,aw=W-2*pad,ah=H-2*pad;
- JPH.forEach(f=>{const r=jrAR(f);let w=aw,h=w/r;if(h>ah){h=ah;w=h*r}f.style.setProperty('--fw',Math.round(w+2*pad)+'px');f.style.setProperty('--fh',Math.round(h+2*pad)+'px');f.dataset.ar=r.toFixed(3);const n=jrNat(f),im=f.querySelector('img');f.classList.toggle('cropped',!!n&&(n<JR_AR_MIN-.01||n>JR_AR_MAX+.01));if(im&&f.dataset.focus)im.style.objectPosition=f.dataset.focus})}
-JPH.forEach(f=>{const im=f.querySelector('img');if(im){im.addEventListener('load',jrFit);if(im.complete)jrFit()}});
-try{new ResizeObserver(()=>jrFit()).observe($('#sB .jr-stage'))}catch(e){addEventListener('resize',jrFit)}
-/* 📍 [ẢNH] Ảnh quá dài/quá dẹt bị cắt nhẹ cho vừa khung: hiện nút "Xem trọn ảnh"; chạm vào ảnh nào cũng mở bản đầy đủ (contain, không cắt) */
-JPH.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='jr-zoom';b.textContent='⤢ Xem trọn ảnh';f.querySelector('.ph-in').appendChild(b);
- const open=e=>{const im=f.querySelector('img');if(!im||!im.getAttribute('src'))return;e&&e.stopPropagation();const lb=$('#lb'),lbi=$('.lbi');lbi.classList.remove('zoom','nophoto');lbi.style.backgroundImage='';lbi.innerHTML='<img decoding="async" alt="" src="'+im.getAttribute('src')+'">';lb.dataset.m='jr';$('.lbn').textContent=f.querySelector('figcaption b').textContent;lb.classList.remove('on');void lb.offsetWidth;lb.classList.add('on')};
- b.onclick=open;f.querySelector('.ph-in').addEventListener('click',open)});
-/* khung mới bắt đầu từ kích thước khung ảnh trước rồi giãn mượt sang tỷ lệ của ảnh mình */
-function jrMorphIn(i){const f=JPH[i],p=JPH[i-1];if(!p)return;const tw=f.style.getPropertyValue('--fw'),th=f.style.getPropertyValue('--fh');if(!tw)return;f.classList.add('nt');f.style.setProperty('--fw',p.style.getPropertyValue('--fw'));f.style.setProperty('--fh',p.style.getPropertyValue('--fh'));void f.offsetWidth;f.classList.remove('nt');requestAnimationFrame(()=>{f.style.setProperty('--fw',tw);f.style.setProperty('--fh',th)})}
-function jrPt(L){const C=HJ.CL;let lo=0,hi=C.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(C[m]<=L)lo=m;else hi=m}const d=C[hi]-C[lo]||1,t=Math.max(0,Math.min(1,(L-C[lo])/d));return{x:HJ.PX[lo]+(HJ.PX[hi]-HJ.PX[lo])*t,y:HJ.PY[lo]+(HJ.PY[hi]-HJ.PY[lo])*t}}
-function jrPos(L){HJ.cp=L;const q=jrPt(Math.max(0,Math.min(HJ.tot,L)));JCUR.style.transform='translate3d('+q.x+'px,'+q.y+'px,0)';JLIT.style.strokeDashoffset=HJ.tot-L;return q}
-function jrFxAt(x,y,k){const e=document.createElement('i');e.className=k;e.style.left=x+'px';e.style.top=y+'px';JFX.appendChild(e);return e}
-function jrBurst(x,y){jrFxAt(x,y,'rg');jrFxAt(x,y,'rg r2');const cols=['#fff3cf','#ffb347','#ff7a9a','#8fe3ff','#c9a0ff'];
- for(let i=0;i<18;i++){const a=i/18*6.283+Math.random()*.3,r=44+Math.random()*58,e=jrFxAt(x,y,'pt');e.style.setProperty('--dx',Math.cos(a)*r+'px');e.style.setProperty('--dy',Math.sin(a)*r+'px');e.style.background=cols[i%5];e.style.animationDelay=Math.random()*.08+'s'}
- setTimeout(()=>{$$('#jrFx .rg,#jrFx .pt').forEach(e=>e.remove())},1500)}
-/* 📍 [HIỆU ỨNG] [KHỚP NỐI] HÀNH TRÌNH ĐIỀU KHIỂN BẰNG CUỘN (tìm: HÀNH TRÌNH THEO CUỘN)
-   Một con số duy nhất (JD.pd = tiến độ cuộn 0..1 của khối Hành trình) điều khiển CẢ HAI cùng lúc nên luôn khớp nhau:
-   - con trỏ trên bản đồ trái chạy dần từ điểm này sang điểm kế tiếp
-   - vệt sáng quanh ảnh phải chạy theo chiều kim đồng hồ đúng một vòng
-   Cuối vòng = con trỏ vừa tới điểm kế tiếp = ảnh chuyển sang địa điểm đó.
-   Chỉnh: JS_LEAD (đoạn đầu từ vạch xuất phát tới điểm 1), JS_SEG (độ dài cuộn cho mỗi chặng). Độ dài tổng: chiều cao #sB (440dvh) trong CSS. */
-const JS_LEAD=.08,JS_SEG=.2,JS_END=JS_LEAD+JS_SEG*4;
-const JD={p:0,pd:0,idx:-2,raf:0,lt:0};
-const jrClamp=v=>v<0?0:v>1?1:v;
-function jrRange(){const b=$('#sB'),r=b.getBoundingClientRect(),st=STG.getBoundingClientRect(),rg=Math.max(1,b.offsetHeight-STG.clientHeight);return{top:STG.scrollTop+r.top-st.top,rg,p:jrClamp((st.top-r.top)/rg)}}
-function jrLen(pd){if(pd<=JS_LEAD)return HJ.L[0]*(pd/JS_LEAD);if(pd>=JS_END)return HJ.L[4];const sg=(pd-JS_LEAD)/JS_SEG,i=Math.min(3,Math.floor(sg)),f=sg-i,e=f+.3*(f*f*(3-2*f)-f);return HJ.L[i]+(HJ.L[i+1]-HJ.L[i])*e}
-function jrSweep(f,q){const fw=parseFloat(f.style.getPropertyValue('--fw'))||f.offsetWidth,fh=parseFloat(f.style.getPropertyValue('--fh'))||f.offsetHeight,st=$('#sB .jr-stage'),w=Math.min(fw,st.clientWidth),h=Math.min(fh,st.clientHeight),P=2*(w+h),a=w/P,b=h/P;
- const L=f.querySelectorAll('.ln'),c=jrClamp;
- L[0].style.transform='scaleX('+c(q/a)+')';L[1].style.transform='scaleY('+c((q-a)/b)+')';L[2].style.transform='scaleX('+c((q-a-b)/a)+')';L[3].style.transform='scaleY('+c((q-2*a-b)/b)+')';
- const d=c(q)*P;let x,y;if(d<w){x=d;y=0}else if(d<w+h){x=w;y=d-w}else if(d<2*w+h){x=w-(d-w-h);y=h}else{x=0;y=h-(d-2*w-h)}
- const hd=f.querySelector('.hd');hd.style.transform='translate3d('+x+'px,'+y+'px,0)';hd.style.opacity=(q>0.002&&q<.998)?1:0}
-function jrArrive(i,first){const s=$('#sB');JD.idx=i;
- JMS.forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('on',k===i)});
- JPH.forEach((p,k)=>p.classList.toggle('on',k===i));
- if(i<0){cap(s,'');return}
- s.style.setProperty('--c',JPH[i].style.getPropertyValue('--c').trim()||'255,200,120');
- cap(s,JPH[i].querySelector('figcaption b').textContent);
- if(!first){jrMorphIn(i);s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');const q=jrPt(HJ.L[i]);jrBurst(q.x,q.y)}}
-function jrRender(pd){if(!HJ.CL||!HJ.L.length){jrLayout();if(!HJ.CL)return}jrPos(jrLen(pd));
- const i=pd<JS_LEAD-1e-6?-1:Math.min(4,Math.floor((pd-JS_LEAD)/JS_SEG+1e-6));
- if(i!==JD.idx)jrArrive(i,JD.idx===-2);
- if(i>=0){const q=i<4?(pd-(JS_LEAD+JS_SEG*i))/JS_SEG:(pd-JS_END)/(1-JS_END);jrSweep(JPH[i],q)}}
-function jrTick(t){JD.raf=0;const d=JD.p-JD.pd;
- if(Math.abs(d)<.0003)JD.pd=JD.p;else{JD.pd+=d*.22;JD.raf=requestAnimationFrame(jrTick);
-  if(!LITE&&t-JD.lt>70&&JD.idx>=0&&Math.abs(d)>.002){JD.lt=t;const q=jrPt(HJ.cp),s=jrFxAt(q.x+(Math.random()-.5)*10,q.y-8,'tr');s.style.setProperty('--dx',(Math.random()-.5)*40+'px');s.style.setProperty('--dy',(Math.random()*30+6)+'px');setTimeout(()=>s.remove(),950)}}
- jrRender(JD.pd)}
-function jrKick(){const o=jrRange();JD.p=o.p;if(!JD.raf)JD.raf=requestAnimationFrame(jrTick)}
-function hjGo(i){const o=jrRange();STG.scrollTo({top:o.top+o.rg*(JS_LEAD+JS_SEG*i+.004),behavior:'smooth'})}
-function hjStart(){jrLayout();JD.idx=-2;JD.pd=JD.p=jrRange().p;jrRender(JD.pd)}
-addEventListener('resize',()=>{jrLayout();JD.idx=-2;jrKick()});
+const capH=(t)=>'<div class="cap"><small>OUR STORY</small><b class="sec-title">'+t+'</b><em></em></div>';
 function nav(d){go(Math.max(0,Math.min(scenes.length-1,cur+d)))}
 const LH='<svg viewBox="0 0 80 200"><circle cx="40" cy="26" r="24" fill="rgba(255,233,160,.38)"/><path d="M24 196L32 44H48L56 196z" fill="#fff"/><path d="M30.600 80h18.800l1 26H29.600zM27.600 140h24.800l1 26H26.600z" fill="#d6404e"/><rect x="26" y="38" width="28" height="6" fill="#3a0912"/><rect x="30" y="14" width="20" height="24" rx="3" fill="#ffe9a0" stroke="#fff3cf"/><path d="M27 15L40 1L53 15z" fill="#d6404e"/></svg>';
-/* 📍 [TÊN] Cảnh cầu hôn (Love Story 3): hai chữ An và Trang nằm trong cặp thẻ <text ...>An</text> và <text ...>Trang</text> bên dưới. Sửa chữ ở giữa. */
+/* 📍 [TÊN] Cảnh cầu hôn: hai chữ An và Trang dưới chân nhân vật */
 $('#sC').classList.add('night');
-/* 📍 [TÊN] CẢNH CẦU HÌNH (Love Story 3): hai chữ An và Trang dưới chân nhân vật nằm trong cặp thẻ <text ...>An</text> và <text ...>Trang</text>. Sửa chữ ở giữa.
-   Chùm sáng hải đăng chiếu ra từ ĐỈNH tháp (class "bm"): chỉnh độ dài/độ rộng trong CSS, tìm từ khóa "ÁNH SÁNG HẢI ĐĂNG". */
 /* ===================== 📍 [HIỆU ỨNG] LỜI CẦU HÔN LÃNG MẠN (nhân vật kiểu kawaii) =====================
    [TÊN] Hai chữ "An" và "Trang" dưới chân nhân vật nằm trong 2 thẻ <text> của PROP bên dưới.
    Nhân vật: chú rể quỳ gối cầm nhẫn (mắt tròn nhỏ có đốm sáng, má hồng), cô dâu mắt cười cong, hai tay che miệng, rơi lệ hạnh phúc. */
@@ -2473,9 +2336,15 @@ $('#sC').innerHTML='<div class="sky"></div><canvas id="stc" class="stc"></canvas
  +R(18,i=>'<i class="sprk" style="left:'+((i*29)%94+3)+'%;top:'+(40+(i*17)%48)+'%;--t:'+(3+(i%4))+'s;--dl:-'+(i*.45)+'s"></i>')
  +'<canvas id="fwc"></canvas>'
  +R(16,i=>'<i class="pet" style="left:'+((i*47+5)%96)+'%;--t:'+(9+(i%5)*1.8)+'s;--dl:-'+(i*.8)+'s"></i>')
- +capH(3,'Lời cầu hôn');
-$$('.ig').forEach(e=>{const s=IMG[e.dataset.k];if(s){const im=new Image();im.onload=()=>{e.innerHTML='';e.style.backgroundImage='url('+s+')';e.classList.add('has')};im.src=s}});
-[['.cl','skyline'],['.hills','hills'],['.trees','trees']].forEach(([q,k])=>{const e=$('#sA '+q);if(IMG[k])e.style.background='url('+IMG[k]+') repeat-x 0 100%/auto 100%'});
+ +capH('LỜI CẦU HÔN')
+ +'<div class="prop-card" id="propCard"><button type="button" class="pc-x" id="propClose" aria-label="Ẩn ảnh">✕</button><div class="pc-img" id="propImg"><img src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-05.jpg" alt="Khoảnh khắc cầu hôn tại Hạ Long" loading="lazy" decoding="async"><i class="pc-glint" aria-hidden="true"></i></div><div class="pc-cap"><b>Hạ Long · Khoảnh khắc em nói đồng ý ♥</b><small>Chạm vào ảnh để phóng to</small></div></div>'
+ +'<button type="button" class="prop-reopen" id="propReopen">✦ Xem lại ảnh cầu hôn</button>';
+const PC=$('#propCard'),PR=$('#propReopen');
+if(PC){
+ $('#propClose').onclick=e=>{e.stopPropagation();PC.classList.remove('show');if(PR)PR.classList.add('on')};
+ if(PR)PR.onclick=e=>{e.stopPropagation();PR.classList.remove('on');PC.classList.add('show')};
+ $('#propImg').onclick=e=>{e.stopPropagation();const lb=$('#lb'),lbi=$('.lbi');lbi.classList.remove('zoom','nophoto');lbi.style.backgroundImage='';lbi.innerHTML='<img decoding="async" alt="Khoảnh khắc cầu hôn tại Hạ Long" src="https://trngan14.github.io/thiep-cuoi/images/hanhtrinh-05.jpg">';lb.dataset.m='prop';$('.lbn').textContent='Hạ Long · Lời cầu hôn';lb.classList.remove('on');void lb.offsetWidth;lb.classList.add('on')};
+}
 let tm=[],fwP=[],fwT;const T=(f,d)=>tm.push(setTimeout(f,d));
 const cap=(s,t)=>{const e=s.querySelector('.cap em');e.style.opacity=0;setTimeout(()=>{e.textContent=t;e.style.opacity=1},250)};
 /* ===================== 📍 [HIỆU ỨNG] PHÁO HOA "An ♥ Trang" =====================
@@ -2520,42 +2389,21 @@ function fwStart(){const c=$('#fwc'),x=c.getContext('2d'),W=c.width=app.clientWi
   requestAnimationFrame(lp)})()}
 /* 📍 [TÊN] [HIỆU ỨNG] LOVE STORY: các dòng chú thích hiện trên đầu từng cảnh nằm trong lệnh cap(s,'...') bên dưới. Sửa chữ giữa 2 dấu nháy.
    Thời gian chuyển cảnh 1 (đạp xe): các số 3200, 5800, 8200, 11200 là mili giây (1000 = 1 giây). */
-function story(){tm.forEach(clearTimeout);tm=[];fwOn=0;clearInterval(fwT);stcStop();const A=$('#sA'),s=scenes[cur];A.classList.remove('moving');
- if(s!==A){A.style.setProperty('--cam',0);A.dataset.stage=1}
- const k=s.dataset.st;
- if(k=='A'){s.dataset.stage=1;s.style.setProperty('--cam',0);s.classList.add('moving');cap(s,'Cấp 2 · Chiếc xe đạp đầu tiên');
-  T(()=>s.style.setProperty('--cam',1),3200);T(()=>{s.dataset.stage=2;cap(s,'Cấp 3 · THPT Mê Linh, xe đạp điện')},5800);
-  T(()=>s.style.setProperty('--cam',2),8200);T(()=>{s.dataset.stage=3;s.classList.remove('moving');cap(s,'Đại học · ĐHQG Hà Nội: Y Dược & Kinh tế')},11200)}
- if(k=='B')hjStart();
- if(k=='C'){cap(s,'Hạ Long · Dưới chân ngọn hải đăng');stcStart();fwStart()}}
-$('#sA').dataset.stage=1;
-/* ===================== 📍 [NHẠC] LOGIC NHẠC NỀN (TỰ PHÁT THÔNG MINH) =====================
-   Ba lớp, hoàn toàn tự động:
-   (1) Ngay khi mở thiệp: thử phát CÓ TIẾNG. Trình duyệt cho phép thì nhạc vang lên luôn (thường thấy khi trang đã được khách mở nhiều lần,
-       hoặc khi mở từ link trong cùng trình duyệt).
-   (2) Nếu bị chặn: nhạc chạy NGẦM ở chế độ im lặng; ngay ở thao tác thật ĐẦU TIÊN (chạm, click, bấm phím) nhạc được MỞ TIẾNG,
-       khách không cần bấm nút loa.
-   (3) Nút loa góc trên bên phải để tắt/bật. Khách tắt tay rồi thì nhạc không tự bật lại.
-   Giới hạn của trình duyệt (Chrome, Safari, Firefox): KHÔNG cho phát tiếng khi khách chưa chạm/click lần nào; cuộn hay vuốt đơn thuần
-   không được tính là thao tác. Không có đoạn code nào lách được hoàn toàn quy định này.
-   Đổi âm lượng: sửa số 0.6 (0 = im lặng, 1 = to nhất). */
-const BGM=$('#bgm'),SND=$('#snd'),HINT=$('#sndhint');let audible=false,userMuted=false,trying=false;BGM.volume=0.6;
-const setSnd=on=>{SND.classList.toggle('on',on);SND.setAttribute('aria-pressed',on)};
-BGM.addEventListener('error',()=>{SND.classList.add('err');HINT.classList.add('hide')});
-const EV=['pointerup','click','touchend','keydown','wheel','touchmove'];
-const heard=()=>{audible=true;setSnd(true);HINT.classList.add('hide');EV.forEach(t=>removeEventListener(t,unlock,true))};
+function story(){tm.forEach(clearTimeout);tm=[];fwOn=0;clearInterval(fwT);stcStop();
+ if(PC)PC.classList.remove('show');if(PR)PR.classList.remove('on');
+ const s=scenes[cur];if(!s)return;
+ if(s.dataset.st==='C'){cap(s,'Hạ Long · Dưới chân ngọn hải đăng');stcStart();fwStart();
+  T(()=>{if(cur===scenes.indexOf($('#sC'))&&PC)PC.classList.add('show')},2400)}}
+/* ===================== 📍 [NHẠC] TỰ ĐỘNG BẬT NHẠC KHI CHẠM VÀO THIỆP (BỎ NÚT LOA) ===================== */
+const BGM=$('#bgm');let audible=false,trying=false;BGM.volume=0.6;
+const EV=['pointerdown','pointerup','click','touchend','keydown'];
+const heard=()=>{audible=true;EV.forEach(t=>removeEventListener(t,unlock,true))};
 const tryLoud=()=>{BGM.muted=false;return BGM.play().then(()=>new Promise(r=>setTimeout(r,150))).then(()=>{if(!BGM.paused&&!BGM.muted){heard();return}throw 0})};
 const silent=()=>{BGM.muted=true;return BGM.play().catch(()=>{})};
-function unlock(e){if(audible||userMuted||trying||(e&&e.target&&SND.contains(e.target)))return;
- const UA=navigator.userActivation,real=['pointerup','click','touchend','keydown'].includes(e.type);
- if(UA?(!UA.hasBeenActive&&!real):!real)return;   // cuộn/vuốt chỉ được thử khi trình duyệt đã ghi nhận một thao tác thật
- trying=true;tryLoud().catch(()=>silent()).then(()=>{trying=false})}
+function unlock(){if(audible||trying)return;trying=true;tryLoud().catch(()=>silent()).then(()=>{trying=false})}
 EV.forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
-tryLoud().catch(()=>silent());                      // (1) thử phát có tiếng ngay khi vào link
-SND.onclick=e=>{e.stopPropagation();if(SND.classList.contains('err'))return;                // (3) nút loa
- if(audible){userMuted=true;audible=false;BGM.pause();setSnd(false)}else{userMuted=false;BGM.muted=false;BGM.play().then(heard).catch(()=>{})}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){BGM.pause()}else if(audible&&!userMuted)BGM.play().catch(()=>{})});
-setTimeout(()=>HINT.classList.add('hide'),12000);
+tryLoud().catch(()=>silent());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){BGM.pause()}else if(audible)BGM.play().catch(()=>{})});
 /* ===================== 📍 [HIỆU ỨNG] PARALLAX 3D + VỆT SAO THEO CON TRỎ =====================
    Parallax: con trỏ (hoặc độ nghiêng điện thoại) kéo 5 lớp nền trôi lệch nhau; số 0.07 = độ "mượt" (nhỏ hơn = lười hơn).
    Vệt con trỏ: cứ ~12px di chuyển sinh 1 hạt bụi sao, ~110px sinh 1 phân tử hóa học, thỉnh thoảng có trái tim. Tối đa 150 hạt cùng lúc. */
@@ -2607,15 +2455,14 @@ function stcStop(){STC.on=0;cancelAnimationFrame(STC.raf)}
 function skyFlash(col,big){const e=$('#sC .sf');if(!e)return;e.style.setProperty('--fc',col);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');
  if(big){const s=$('#sC');s.classList.remove('thump');void s.offsetWidth;s.classList.add('thump')}}
 
-/* ===================== 📍 [NHẪN 3D] MỞ MÀN VẼ NÉT -> CHUYỂN NHẪN 3D + CHIA SẺ TRẠNG THÁI ===================== */
-window.__RING={morphed:false,getCur:()=>cur,IBS,JD,JPH,app,STG,burst};
+/* ===================== 📍 [NHẪN 3D] MỞ MÀN VẼ NÉT -> CHUYỂN NHẪN 3D (CHỈ Ở SLIDE 0) ===================== */
+window.__RING={morphed:false};
 (function(){const sr=$('#sRing'),cov=document.querySelector('.scene[data-i="0"]');
  const sp=$('.cov .ttl span');if(sp){sp.innerHTML=[...sp.textContent].map((c,i)=>'<span class="ch" style="--k:'+i+'">'+(c==' '?'&nbsp;':c)+'</span>').join('');sp.setAttribute('aria-label','LỄ THÀNH HÔN')}
  if(cov){const hs=document.createElement('div');hs.className='hero-sparks';cov.insertBefore(hs,cov.firstChild);
   for(let i=0;i<(LITE?12:26);i++){const e=document.createElement('i');e.style.cssText='left:'+(Math.random()*96+2)+'%;top:'+(Math.random()*92+2)+'%;--s:'+(6+Math.random()*10)+'px;--t:'+(2.2+Math.random()*2.4)+'s;--dl:-'+(Math.random()*4)+'s';hs.appendChild(e)}}
  app.classList.add('opened');
- // Sau ~1.45s vẽ xong nét SVG -> chuyển hóa thành nhẫn 3D thật + lóe sáng nhẹ
- setTimeout(()=>{window.__RING.morphed=true;if(sr)sr.classList.add('morphed');try{burst(45)}catch(e){}},1450)})();
+ setTimeout(()=>{window.__RING.morphed=true;if(sr)sr.classList.add('morphed')},1150)})();
 // start
 $('#up').style.visibility='hidden';
 /* ===================== 📍 [HIỆU ỨNG] INTERSECTIONOBSERVER: kích hoạt hoạt ảnh khi cuộn tới (tìm: INTERSECTIONOBSERVER) =====================
@@ -2625,25 +2472,20 @@ $('#up').style.visibility='hidden';
 let curT=0,want=0;
 const IOa=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('active',e.isIntersecting)),{rootMargin:'-8% 0px -8% 0px',threshold:0});
 const IOc=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;want=scenes.indexOf(e.target);clearTimeout(curT);curT=setTimeout(()=>setCur(want),setCur.ok?130:0)}),{rootMargin:'-50% 0px -50% 0px',threshold:0});
-const IOs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;HJ.want=i;if(cur===IBS&&HJ.i!==i&&HJ.i!==-1)hjGo(i)}),{rootMargin:'-50% 0px -50% 0px',threshold:0});
 scenes.forEach(x=>{IOa.observe(x);IOc.observe(x)});
 const gSc=document.querySelector('.scene[data-i="4"]');
 if(gSc){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)gSc.classList.add('g2-open')}),{rootMargin:'-38% 0px -38% 0px',threshold:0}).observe(gSc)}
-/* ===== 📍 [HIỆU ỨNG] SỢI CHỈ ĐỎ ĐỊNH MỆNH (tìm: SỢI CHỈ) - dòng thời gian xuyên suốt Hành trình -> Cầu hôn -> Phòng Lab ===== */
+/* ===== 📍 [HIỆU ỨNG] SỢI CHỈ ĐỎ ĐỊNH MỆNH ===== */
 const TH=document.createElement('div');TH.id='thread';TH.setAttribute('aria-hidden','true');TH.innerHTML='<i class="fill"></i><i class="bead"></i>';STG.appendChild(TH);
 let thTop=0,thH=1;
-function thLayout(){const a=$('#sB'),z=$('#sGal');if(!a||!z)return;thTop=a.offsetTop;thH=Math.max(1,z.offsetTop+z.offsetHeight-thTop);TH.style.top=thTop+'px';TH.style.height=thH+'px';TH.style.setProperty('--th',thH+'px');
- [a,$('#sC'),z].forEach((x,k)=>{let n=TH.querySelector('.th-n[data-k="'+k+'"]');if(!n){n=document.createElement('i');n.className='th-n';n.dataset.k=k;TH.appendChild(n)}n.style.top=(x.offsetTop-thTop+(k?0:6))+'px'});thProg()}
+function thLayout(){const a=$('#sC'),z=$('#sGal');if(!a||!z)return;thTop=a.offsetTop;thH=Math.max(1,z.offsetTop+z.offsetHeight-thTop);TH.style.top=thTop+'px';TH.style.height=thH+'px';TH.style.setProperty('--th',thH+'px');
+ [a,z].forEach((x,k)=>{let n=TH.querySelector('.th-n[data-k="'+k+'"]');if(!n){n=document.createElement('i');n.className='th-n';n.dataset.k=k;TH.appendChild(n)}n.style.top=(x.offsetTop-thTop+(k?0:6))+'px'});thProg()}
 function thProg(){TH.style.setProperty('--tp',Math.max(0,Math.min(1,(STG.scrollTop+innerHeight*.55-thTop)/thH)).toFixed(4))}
-let sq=0;STG.addEventListener('scroll',()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;thProg();jrKick();})},{passive:true});
+let sq=0;STG.addEventListener('scroll',()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;thProg()})},{passive:true});
 try{const ro=new ResizeObserver(()=>{clearTimeout(thLayout.t);thLayout.t=setTimeout(thLayout,60)});scenes.forEach(x=>ro.observe(x))}catch(e){addEventListener('resize',thLayout)}
 addEventListener('load',thLayout);thLayout();galStart();
 
-
 /* 📍 [HIỆU NĂNG] Để trình duyệt tự lazy-load ảnh bộ sưu tập khi khách cuộn tới, tránh tải dồn gây lag 4G */
-
-/* 📍 [HIỆU NĂNG] Ảnh Hành trình tải sớm (chỉ 5 ảnh) để biết đúng tỷ lệ -> khung ôm ảnh ngay, không giật khi ảnh về muộn */
-setTimeout(()=>{JPH.forEach(f=>{const im=f.querySelector('img');if(im){im.loading='eager';im.fetchPriority='low'}})},2500);
 
 /* ===================== 📍 [NGÀY GIỜ] [HIỆU ỨNG] ĐẾM NGƯỢC ĐẾN NGÀY CƯỚI (tìm: ĐẾM NGƯỢC) =====================
    Ngày đích nằm ở data-t trên thẻ id="cdn" (HTML). Mỗi giây cập nhật 4 con số và 4 vòng tròn; hết giờ hiện "Hôm nay là ngày trọng đại". */
@@ -2684,184 +2526,139 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const R = window.__RING;
 const canvas = document.getElementById('ring3d');
-const flashEl = document.getElementById('ringFlash');
-if (R && canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const hero = document.getElementById('sRing');
+if (canvas && hero) {
+  const isMob = matchMedia('(pointer:coarse)').matches || innerWidth <= 820;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.38;
+  renderer.toneMappingExposure = 1.48;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-  camera.position.set(0, 0, 6);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  camera.position.set(0, 0.12, 4.6);
 
-  // Luxury studio reflection environment for gold & diamond sparkle
+  // Studio PBR reflection environment tuned for high-contrast silver + diamond fire
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  pmrem.dispose();
 
-  const keyLight = new THREE.DirectionalLight(0xfff4d6, 2.2);
-  keyLight.position.set(3, 4, 5);
-  scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0xffb8cc, 1.1);
-  rimLight.position.set(-4, 2, -2);
-  scene.add(rimLight);
-  const fillLight = new THREE.PointLight(0xffe09a, 1.4, 15);
-  fillLight.position.set(0, -2, 4);
-  scene.add(fillLight);
+  // Jewelry lighting rig: crisp cool-white top + icy diamond key + warm rim
+  const key = new THREE.DirectionalLight(0xffffff, 2.8);
+  key.position.set(2.5, 4.2, 5.0);
+  scene.add(key);
+  const ice = new THREE.DirectionalLight(0xc4f2ff, 1.8);
+  ice.position.set(-3.5, 2.2, 3.8);
+  scene.add(ice);
+  const rim = new THREE.DirectionalLight(0xffe0b2, 1.3);
+  rim.position.set(0, -2.5, -3.0);
+  scene.add(rim);
+  const glintLight = new THREE.PointLight(0xe6faff, 2.6, 12);
+  glintLight.position.set(1.8, 1.6, 3.5);
+  scene.add(glintLight);
 
   const pivot = new THREE.Group();
   scene.add(pivot);
 
-  let model = null, loaded = false;
-  const loader = new GLTFLoader();
-  loader.load('./nhan-cuoi-an-trang.glb', (gltf) => {
-    model = gltf.scene;
+  // Physical material for 57-facet brilliant diamond (real IOR 2.417 + iridescence fire)
+  const diamondMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#eefaff'),
+    metalness: 0.06,
+    roughness: 0.0,
+    ior: 2.417,
+    reflectivity: 1.0,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.0,
+    iridescence: 0.88,
+    iridescenceIOR: 2.2,
+    envMapIntensity: 3.5,
+    flatShading: true
+  });
+
+  // Mirror-polished S925 Platinum / White Gold band
+  const silverMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color('#eef4ff'),
+    metalness: 1.0,
+    roughness: 0.065,
+    envMapIntensity: 2.4
+  });
+
+  let loaded = false, visible = true, raf = 0, lastT = 0;
+
+  function resize() {
+    const stage = canvas.parentElement;
+    const w = (stage && stage.clientWidth) || 320;
+    const h = (stage && stage.clientHeight) || 260;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  new GLTFLoader().load('./nhan-cuoi-an-trang.glb', (gltf) => {
+    const model = gltf.scene;
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const maxAxis = Math.max(size.x, size.y, size.z) || 1;
     model.position.sub(center);
-    model.scale.setScalar(1.85 / maxAxis);
+    model.scale.setScalar(2.35 / maxAxis);
+
     model.traverse((obj) => {
-      if (obj.isMesh && obj.material) {
-        obj.material.envMapIntensity = 1.65;
+      if (!obj.isMesh || !obj.material) return;
+      const mn = (obj.material.name || '').toLowerCase();
+      if (mn.includes('diamond') || mn.includes('gem') || mn.includes('stone')) {
+        obj.material = diamondMat;
+      } else if (mn.includes('silver') || mn.includes('metal') || mn.includes('s925') || mn.includes('gold')) {
+        obj.material = silverMat;
+      } else {
+        obj.material.envMapIntensity = 2.0;
         obj.material.needsUpdate = true;
       }
     });
+
     pivot.add(model);
     loaded = true;
+    start();
   });
 
-  let W = 1, H = 1, visH = 1, visW = 1;
-  function resize() {
-    W = R.app.clientWidth || 360;
-    H = R.app.clientHeight || 640;
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
-    visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-    visW = visH * camera.aspect;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Convert normalized screen position (sx, sy in 0..1 of #app) to Three.js world (x, y)
-  const toWorld = (sx, sy) => ({ x: (sx - 0.5) * visW, y: (0.5 - sy) * visH });
-
-  // Measure exact bride's ring finger position inside hanhtrinh-05.jpg (stop 05 - Ha Long)
-  function getBrideHandTarget() {
-    const fig = R.JPH && R.JPH[4];
-    const im = fig && fig.querySelector('img');
-    const aR = R.app.getBoundingClientRect();
-    if (!im || !aR.width || !aR.height) return { sx: 0.58, sy: 0.56, px: W * 0.58, py: H * 0.56 };
-    const iR = im.getBoundingClientRect();
-    if (iR.width < 20 || iR.height < 20) return { sx: 0.58, sy: 0.56, px: W * 0.58, py: H * 0.56 };
-    // Bride's left hand / ring finger in hanhtrinh-05.jpg is at ~47.5% X, 56% Y
-    const px = (iR.left - aR.left) + iR.width * 0.475;
-    const py = (iR.top - aR.top) + iR.height * 0.56;
-    return { sx: px / aR.width, sy: py / aR.height, px, py };
-  }
-
-  let curX = 0.5, curY = 0.45, curS = 0.92, curOp = 0, rotX = 0.35, rotY = 0, rotZ = 0.1;
-  let docked = false, flashFired = false, dockTimer = 0;
-
-  function triggerFlash(px, py) {
-    if (!flashEl) return;
-    flashEl.style.left = px + 'px';
-    flashEl.style.top = py + 'px';
-    flashEl.classList.remove('boom', 'glint');
-    void flashEl.offsetWidth;
-    flashEl.classList.add('boom', 'glint');
-    try { R.burst(45); } catch (e) {}
-  }
-
-  let lastT = 0;
-  function animate(t) {
-    requestAnimationFrame(animate);
-    if (document.hidden || !loaded) return;
-    const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+  function renderFrame(t) {
+    raf = 0;
+    if (!visible || document.hidden || !loaded) return;
+    raf = requestAnimationFrame(renderFrame);
+    // Cap at ~35fps on mobile for ultra-smooth zero-heat rendering
+    if (isMob && t - lastT < 28) return;
     lastT = t;
 
-    const c = R.getCur();
-    const inJourney = (c === R.IBS);
-    const jIdx = R.JD ? R.JD.idx : -1;
+    const s = t * 0.001;
+    // Modern luxury showcase pose: diamond facing viewer, gentle hypnotic 3D sway + subtle float
+    pivot.rotation.x = 0.24 + Math.sin(s * 0.9) * 0.1;
+    pivot.rotation.y = Math.sin(s * 0.65) * 0.52;
+    pivot.rotation.z = Math.cos(s * 0.5) * 0.06;
+    pivot.position.y = Math.sin(s * 1.4) * 0.06;
 
-    let tx = 0.5, ty = 0.45, ts = 1.08, top = 1, trx = 0.34, trz = 0.08, spin = 0.85, lerpSpd = 0.08;
-
-    if (c === 0) {
-      // Scene 0 (#sRing): Chờ vẽ nét xong (morphed=true) mới hiện nhẫn 3D lớn ngay giữa
-      tx = 0.5; ty = 0.45; ts = R.morphed ? 1.12 : 0.86; top = R.morphed ? 1 : 0; trx = 0.34; trz = 0.08; spin = 0.85;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    } else if (c === 1) {
-      // Scene 1 (Trang bìa Lễ Thành Hôn): Thu nhỏ lướt lên góc trên bên phải
-      tx = 0.82; ty = 0.12; ts = 0.33; top = 1; trx = 0.48; trz = -0.18; spin = 0.7;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    } else if (c === 2) {
-      // Scene 2 (Lời tâm sự): Lướt ra giữa phía trên dòng "10 năm..."
-      tx = 0.5; ty = 0.16; ts = 0.42; top = 1; trx = 0.4; trz = 0.08; spin = 0.65;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    } else if (inJourney && jIdx < 4) {
-      // Hành trình thanh xuân 01..04: Bay mượt dọc góc trên bên phải khung ảnh
-      const poses = [
-        [0.84, 0.16, 0.32, 0.45, -0.15],
-        [0.84, 0.22, 0.31, 0.35, 0.12],
-        [0.84, 0.17, 0.32, 0.50, -0.10],
-        [0.82, 0.21, 0.33, 0.38, 0.14]
-      ];
-      const p = poses[Math.max(0, jIdx)] || poses[0];
-      tx = p[0]; ty = p[1]; ts = p[2]; top = 1; trx = p[3]; trz = p[4]; spin = 0.75;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    } else if (inJourney && jIdx === 4) {
-      // Chặng 05 - Hạ Long: Bay thẳng vào ngón tay cô dâu & lóe sáng!
-      const h = getBrideHandTarget();
-      tx = h.sx; ty = h.sy; ts = 0.13; trx = 0.28; trz = 0.05; spin = 1.8; lerpSpd = 0.11;
-      const dist = Math.hypot(tx - curX, ty - curY);
-      if (!flashFired && dist < 0.035) {
-        flashFired = true;
-        docked = true;
-        dockTimer = t;
-        triggerFlash(h.px, h.py);
-      }
-      if (docked) {
-        if (flashEl) { flashEl.style.left = h.px + 'px'; flashEl.style.top = h.py + 'px'; }
-        top = (t - dockTimer < 420) ? 1 : 0;
-      } else {
-        top = 1;
-      }
-    } else {
-      // Qua Hạ Long: Ẩn nhẫn 3D để nhường sân khấu cho pháo hoa, album, lịch & hộp quà
-      tx = 0.5; ty = 0.2; ts = 0.15; top = 0;
-      docked = false; flashFired = false;
-      if (flashEl) flashEl.classList.remove('boom', 'glint');
-    }
-
-    curX += (tx - curX) * lerpSpd;
-    curY += (ty - curY) * lerpSpd;
-    curS += (ts - curS) * lerpSpd;
-    curOp += (top - curOp) * 0.12;
-    rotX += (trx - rotX) * 0.08;
-    rotZ += (trz - rotZ) * 0.08;
-    rotY += dt * spin;
-
-    canvas.style.opacity = curOp.toFixed(3);
-    if (curOp < 0.015) return;
-
-    const bob = docked ? 0 : Math.sin(t * 0.0024) * 0.07;
-    const wp = toWorld(curX, curY);
-    pivot.position.set(wp.x, wp.y + bob, 0);
-    pivot.scale.setScalar(curS);
-    pivot.rotation.set(rotX, rotY, rotZ);
+    // Orbit glint light gently so all 57 diamond facets sparkle continuously
+    glintLight.position.x = Math.cos(s * 1.6) * 2.4;
+    glintLight.position.y = 1.4 + Math.sin(s * 1.3) * 0.9;
 
     renderer.render(scene, camera);
   }
-  requestAnimationFrame(animate);
+
+  function start() { if (!raf && visible && loaded) raf = requestAnimationFrame(renderFrame); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  // COMPLETELY stop WebGL loop whenever Slide 0 scrolls out of view -> 0% GPU on all other slides!
+  new IntersectionObserver((es) => {
+    visible = es[0].isIntersecting;
+    if (visible) start(); else stop();
+  }, { threshold: 0.05 }).observe(hero);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
 }
 </script>
 </body>
