@@ -1680,53 +1680,47 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 .scene.g2-open .g2-stage .gcw{animation:gcIn .6s 1.5s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
 .g2-stage .gcw{position:relative;z-index:2;opacity:0;pointer-events:none}
 .mono path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.mono{clip-path:inset(0 100% 0 0);animation:atWipe 2.2s cubic-bezier(.4,0,.2,1) .5s forwards}@keyframes atWipe{to{clip-path:inset(0 0 0 0)}}.cu-emblem .ring .cu-at{width:78%;height:78%;filter:drop-shadow(0 0 8px rgba(255,214,140,.55))}
-/* ===================== 📍 [NHẪN 3D] SLIDE 0 MỞ MÀN NHẪN 3D HIỆN ĐẠI (CHỈ CHẠY Ở SLIDE 0 -> 0% LAG) ===================== */
-#sRing{min-height:100dvh;justify-content:space-between;padding:max(44px,8vh) 20px max(32px,6.5vh);text-align:center;position:relative;overflow:hidden;
-  background:radial-gradient(68% 52% at 50% 48%,#8a1034 0%,#4a081d 46%,#18030a 84%,#0c0105 100%)}
-#sRing:before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 22% 28%,rgba(255,255,255,.55) 0 1.2px,transparent 2px),
-             radial-gradient(circle at 78% 24%,rgba(255,240,200,.65) 0 1.4px,transparent 2.4px),
-             radial-gradient(circle at 16% 68%,rgba(255,255,255,.45) 0 1px,transparent 2px),
-             radial-gradient(circle at 86% 62%,rgba(220,245,255,.65) 0 1.5px,transparent 2.6px),
-             radial-gradient(circle at 65% 78%,rgba(255,235,190,.5) 0 1.1px,transparent 2px);
-  animation:srStars 4s ease-in-out infinite alternate}
-@keyframes srStars{from{opacity:.55}to{opacity:1}}
-#sRing .sr-halo{position:absolute;left:50%;top:49%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(210,244,255,.26) 0%,rgba(255,150,185,.14) 44%,transparent 72%);
+/* ===================== 📍 [NHẪN 3D] SLIDE 0 MỞ MÀN NHẪN 3D (CHUẨN BỐ CỤC ẢNH MẪU + KIM CƯƠNG 57 MẶT CẮT) ===================== */
+#sRing{min-height:100dvh;justify-content:space-between;padding:max(42px,7.5vh) 20px max(34px,6.5vh);text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(68% 48% at 50% 47%,rgba(148,30,44,.48) 0%,rgba(44,7,15,.92) 52%,rgba(12,3,6,.99) 100%)}
+#sRing .sr-halo{position:absolute;left:50%;top:47%;width:290px;height:290px;margin:-145px 0 0 -145px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,220,168,.28) 0%,rgba(195,90,72,.14) 45%,transparent 72%);
   animation:srPulse 3.6s ease-in-out infinite}
 @keyframes srPulse{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.08);opacity:1}}
-#sRing .sr-top{position:relative;z-index:3;opacity:0;transform:translateY(-12px);animation:srUp .85s cubic-bezier(.2,.8,.2,1) .35s forwards}
-#sRing .sr-top small{display:block;font:500 10.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,236,210,.88)}
-#sRing .sr-top h1{margin-top:8px;font:600 clamp(30px,8.5vw,44px)/1.15 var(--serif);color:#ffffff;letter-spacing:.02em;text-shadow:0 6px 26px rgba(0,0,0,.45)}
-#sRing .sr-top h1 i{font-style:italic;color:#f6dc9a;font-weight:400;margin:0 4px}
+#sRing .sr-top{position:relative;z-index:3;opacity:0;transform:translateY(-12px);animation:srUp .85s cubic-bezier(.2,.8,.2,1) .3s forwards}
+#sRing .sr-top small{display:block;font:500 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#e0bb75}
+#sRing .sr-top b{display:inline-block;margin-top:7px;font:600 13.5px var(--serif);letter-spacing:.26em;color:#fff3cf;padding:5px 18px;border-top:1px solid rgba(224,187,117,.5);border-bottom:1px solid rgba(224,187,117,.5)}
 
 /* Khung sân khấu nhẫn 3D + nét vẽ chuyển hóa */
-#sRing .sr-stage{position:relative;width:min(340px,92vw);height:min(280px,42dvh);display:grid;place-items:center;margin:auto;z-index:3}
-#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform:scale(.86);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+#sRing .sr-stage{position:relative;width:min(360px,94vw);height:min(320px,46dvh);display:grid;place-items:center;margin:auto;z-index:3}
+#ring3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform:scale(.88);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform 1.05s cubic-bezier(.16,1,.3,1)}
 #sRing.morphed #ring3d{opacity:1;transform:scale(1)}
-#sRing .sr-sketch{width:230px;height:180px;overflow:visible;filter:drop-shadow(0 0 12px rgba(210,245,255,.65));transition:opacity .7s ease,transform .7s ease;position:relative;z-index:2}
+#sRing .sr-sketch{width:230px;height:230px;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,235,190,.6));transition:opacity .7s ease,transform .7s ease;position:relative;z-index:2}
 #sRing.morphed .sr-sketch{opacity:0;transform:scale(1.08)}
 #sRing .sr-sketch .sk{fill:none;stroke:url(#skSilver);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw var(--d,1s) cubic-bezier(.4,0,.2,1) var(--dl,0s) forwards}
 @keyframes skDraw{to{stroke-dashoffset:0}}
 #sRing .sr-morph{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;z-index:4;
-  background:radial-gradient(circle,#ffffff 0%,rgba(215,248,255,.8) 24%,rgba(255,224,160,.22) 52%,transparent 72%);opacity:0;transform:scale(.18)}
+  background:radial-gradient(circle,#ffffff 0%,rgba(220,248,255,.8) 24%,rgba(255,224,160,.22) 52%,transparent 72%);opacity:0;transform:scale(.18)}
 #sRing.morphed .sr-morph{animation:srMorph 1.1s cubic-bezier(.15,.9,.2,1) forwards}
 @keyframes srMorph{0%{opacity:0;transform:scale(.18)}26%{opacity:1;transform:scale(1.22)}100%{opacity:0;transform:scale(1.5)}}
-/* Tia lấp lánh kim cương trên đỉnh nhẫn */
-#sRing .sr-glint{position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;z-index:5;opacity:0}
-#sRing.morphed .sr-glint{animation:srGlint 3.2s ease-in-out 1.2s infinite}
-#sRing .sr-glint:before,#sRing .sr-glint:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#ffffff 45%,#d8f6ff 55%,transparent);border-radius:999px;box-shadow:0 0 12px #bdeeff}
-#sRing .sr-glint:before{width:34px;height:2px;margin:-1px 0 0 -17px}
-#sRing .sr-glint:after{width:2px;height:34px;margin:-17px 0 0 -1px;background:linear-gradient(180deg,transparent,#ffffff 45%,#d8f6ff 55%,transparent)}
-@keyframes srGlint{0%,62%,100%{opacity:0;transform:scale(.3) rotate(0deg)}76%{opacity:1;transform:scale(1.15) rotate(25deg)}88%{opacity:.2;transform:scale(.5) rotate(45deg)}}
+/* Tia lấp lánh kim cương trên đỉnh viên chủ */
+#sRing .sr-glint{position:absolute;left:50%;top:29%;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;z-index:5;opacity:0}
+#sRing.morphed .sr-glint{animation:srGlint 3s ease-in-out 1.1s infinite}
+#sRing .sr-glint:before,#sRing .sr-glint:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#ffffff 44%,#d8f6ff 56%,transparent);border-radius:999px;box-shadow:0 0 12px #d0f4ff}
+#sRing .sr-glint:before{width:38px;height:2px;margin:-1px 0 0 -19px}
+#sRing .sr-glint:after{width:2px;height:38px;margin:-19px 0 0 -1px;background:linear-gradient(180deg,transparent,#ffffff 44%,#d8f6ff 56%,transparent)}
+@keyframes srGlint{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}74%{opacity:1;transform:scale(1.18) rotate(22deg)}88%{opacity:.2;transform:scale(.5) rotate(45deg)}}
 
 #sRing .sr-bot{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
-#sRing .sr-quote{font:italic 400 13.5px/1.45 var(--serif);color:rgba(255,244,230,.92);opacity:0;transform:translateY(12px);animation:srUp .85s ease 1.15s forwards}
-#sRing .sr-date{display:flex;align-items:center;gap:14px;font:600 22px/1 var(--serif);letter-spacing:.18em;color:#ffffff;opacity:0;transform:translateY(12px);animation:srUp .85s ease 1.35s forwards}
-#sRing .sr-date i{width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,230,190,.75),transparent)}
-#sRing .sr-cue{margin-top:6px;padding:6px 16px;border-radius:30px;border:1px solid rgba(255,230,190,.35);background:rgba(25,4,10,.45);
-  color:rgba(255,240,215,.9);font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
-  opacity:0;animation:srUp .8s ease 1.6s forwards,srBob 2.2s ease-in-out 2.4s infinite}
+#sRing .sr-names{font:400 clamp(36px,10vw,50px)/1.18 'Great Vibes','Playfair Display',serif;
+  background:linear-gradient(110deg,#e0bb75 15%,#fff6d6 45%,#f6dc9a 65%,#c9973f 90%);background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:translateY(14px);animation:srUp .9s cubic-bezier(.2,.8,.2,1) 1.05s forwards,gbFoil 4.5s linear 1.8s infinite}
+#sRing .sr-sub{font:400 12px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(248,242,228,.85);
+  opacity:0;transform:translateY(12px);animation:srUp .85s ease 1.25s forwards}
+#sRing .sr-cue{margin-top:6px;padding:8px 20px;border-radius:30px;border:1px solid rgba(224,187,117,.55);background:rgba(42,6,14,.55);
+  color:#f6dc9a;font:500 12px var(--sans);letter-spacing:.08em;cursor:pointer;
+  opacity:0;animation:srUp .8s ease 1.45s forwards,srBob 2.2s ease-in-out 2.3s infinite}
 @keyframes srUp{to{opacity:1;transform:none}}
 @keyframes srBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
@@ -1824,37 +1818,35 @@ background:linear-gradient(180deg,#a01e33,var(--wine));box-shadow:inset 0 0 0 1p
 
 <div class="hero-light"></div>
 <main id="stage">
-<!-- 0 Opening 3D Ring (Chỉ hiện ở slide đầu: vẽ nét -> chuyển thành nhẫn 3D Bạch kim & Kim cương lấp lánh) -->
+<!-- 0 Opening 3D Ring (Chỉ hiện ở slide đầu: bố cục chuẩn ảnh mẫu + ngày tiệc chung vui) -->
 <section class="scene active" id="sRing" data-i="ring">
   <div class="sr-halo"></div>
   <div class="sr-top">
-    <small>LỄ THÀNH HÔN</small>
-    <h1>Trọng An <i>&amp;</i> Thu Trang</h1>
+    <small id="srDate">SAVE THE DATE · 20.12.2026</small>
+    <b>THIỆP MỜI CƯỚI</b>
   </div>
   <div class="sr-stage">
     <div class="sr-morph"></div>
     <canvas id="ring3d" aria-hidden="true"></canvas>
     <div class="sr-glint" aria-hidden="true"></div>
-    <svg class="sr-sketch" viewBox="0 0 230 180" aria-hidden="true">
+    <svg class="sr-sketch" viewBox="0 0 220 220" aria-hidden="true">
       <defs>
         <linearGradient id="skSilver" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="50%" stop-color="#c8f0ff"/>
+          <stop offset="50%" stop-color="#d4f2ff"/>
           <stop offset="100%" stop-color="#f6dc9a"/>
         </linearGradient>
       </defs>
-      <!-- Thân nhẫn đặt ngang kiểu mẫu hiện đại -->
-      <ellipse class="sk" pathLength="1" cx="115" cy="108" rx="92" ry="34" stroke-width="2" style="--d:.95s;--dl:.05s"/>
-      <ellipse class="sk" pathLength="1" cx="115" cy="112" rx="76" ry="24" stroke-width="1.2" opacity=".78" style="--d:.85s;--dl:.18s"/>
-      <!-- Viên kim cương chủ ở chính giữa -->
-      <polygon class="sk" pathLength="1" points="115,34 146,56 146,92 115,114 84,92 84,56" stroke-width="2" style="--d:.8s;--dl:.35s"/>
-      <path class="sk" pathLength="1" d="M115 34 L115 114 M84 56 L146 92 M146 56 L84 92 M98 52 L132 52 L138 74 L132 96 L98 96 L92 74 Z" stroke-width="1.1" opacity=".82" style="--d:.7s;--dl:.55s"/>
+      <ellipse class="sk" pathLength="1" cx="110" cy="128" rx="68" ry="62" stroke-width="2" style="--d:.95s;--dl:.05s"/>
+      <ellipse class="sk" pathLength="1" cx="110" cy="130" rx="58" ry="52" stroke-width="1.2" opacity=".78" style="--d:.85s;--dl:.18s"/>
+      <path class="sk" pathLength="1" d="M84 58 L96 40 L124 40 L136 58 L110 82 Z" stroke-width="2" style="--d:.75s;--dl:.35s"/>
+      <path class="sk" pathLength="1" d="M84 58 L136 58 M96 40 L103 58 L110 82 M124 40 L117 58 L110 82" stroke-width="1.1" opacity=".82" style="--d:.65s;--dl:.52s"/>
     </svg>
   </div>
   <div class="sr-bot">
-    <div class="sr-quote">Từ khoảnh khắc này, đến mãi về sau.</div>
-    <div class="sr-date"><i></i><span>20 · 12 · 26</span><i></i></div>
-    <button type="button" class="sr-cue" onclick="go(1)">Cuộn xuống ⌄</button>
+    <div class="sr-names">Trọng An &amp; Thu Trang</div>
+    <div class="sr-sub">Lời hẹn ước trăm năm</div>
+    <button type="button" class="sr-cue" onclick="go(1)">Vuốt lên để mở thiệp ⌄</button>
   </div>
 </section>
 <!-- 1 Cover -->
@@ -2524,7 +2516,6 @@ for(var m=0;m<NR;m++){var ff=m%3!==0,z=ff?18+Math.random()*14:12+Math.random()*8
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const canvas = document.getElementById('ring3d');
 const hero = document.getElementById('sRing');
@@ -2533,64 +2524,88 @@ if (canvas && hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.48;
+  renderer.toneMappingExposure = 1.25;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0.12, 4.6);
+  camera.position.set(0, 0.18, 4.4);
 
-  // Studio PBR reflection environment tuned for high-contrast silver + diamond fire
+  // High-Contrast Jewelry Studio Environment Map (deep obsidian + crisp white softboxes + subtle rainbow fire strips)
+  // This gives REAL dark-vs-white diamond facet contrast + mirror-chrome S925 reflections like studio renders!
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color('#090d18');
+  const addStrip = (col, x, y, z, w, h, rx, ry) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+    );
+    m.position.set(x, y, z);
+    m.lookAt(0, 0, 0);
+    if (rx) m.rotation.x += rx;
+    if (ry) m.rotation.y += ry;
+    envScene.add(m);
+  };
+  // Bright white overhead & key softboxes for mirror platinum highlights + diamond brilliance
+  addStrip(0xffffff, 0, 7, 2, 10, 3.2, 0, 0);
+  addStrip(0xffffff, 6, 4, 5, 4.5, 5, 0, 0);
+  addStrip(0xf0f6ff, -6, 3.5, 4, 4, 4.5, 0, 0);
+  addStrip(0xffffff, 0, -5, 5, 7, 1.8, 0, 0);
+  addStrip(0xeef4ff, 0, 2, -7, 8, 2.5, 0, 0);
+  // Subtle prismatic fire strips (cyan, warm gold, soft rose, violet) so 57 facets flash real rainbow dispersion
+  addStrip(0x88e8ff, 4.5, 1.5, 6, 1.4, 3.5, 0, 0);
+  addStrip(0xffe08a, -4.5, 2.2, 6, 1.2, 3.2, 0, 0);
+  addStrip(0xff9ad5, 2.8, -1.8, 6, 1.1, 2.4, 0, 0);
+  addStrip(0x9cb8ff, -3.2, -1.5, 5.5, 1.2, 2.4, 0, 0);
+
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  scene.environment = pmrem.fromScene(envScene, 0.015).texture;
   pmrem.dispose();
 
-  // Jewelry lighting rig: crisp cool-white top + icy diamond key + warm rim
-  const key = new THREE.DirectionalLight(0xffffff, 2.8);
-  key.position.set(2.5, 4.2, 5.0);
+  // Sharp studio directional & orbiting sparkle point lights
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  key.position.set(3, 5, 5);
   scene.add(key);
-  const ice = new THREE.DirectionalLight(0xc4f2ff, 1.8);
-  ice.position.set(-3.5, 2.2, 3.8);
-  scene.add(ice);
-  const rim = new THREE.DirectionalLight(0xffe0b2, 1.3);
-  rim.position.set(0, -2.5, -3.0);
-  scene.add(rim);
-  const glintLight = new THREE.PointLight(0xe6faff, 2.6, 12);
-  glintLight.position.set(1.8, 1.6, 3.5);
+  const fill = new THREE.DirectionalLight(0xdbeeff, 1.2);
+  fill.position.set(-4, 2, 4);
+  scene.add(fill);
+  const glintLight = new THREE.PointLight(0xffffff, 3.2, 14);
+  glintLight.position.set(2, 2.5, 3.5);
   scene.add(glintLight);
 
   const pivot = new THREE.Group();
   scene.add(pivot);
 
-  // Physical material for 57-facet brilliant diamond (real IOR 2.417 + iridescence fire)
+  // Photorealistic 57-facet Brilliant Diamond material (high-contrast mirror facets + prismatic rainbow fire)
   const diamondMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#eefaff'),
-    metalness: 0.06,
+    color: new THREE.Color('#ffffff'),
+    metalness: 0.92,
     roughness: 0.0,
     ior: 2.417,
     reflectivity: 1.0,
     clearcoat: 1.0,
     clearcoatRoughness: 0.0,
-    iridescence: 0.88,
-    iridescenceIOR: 2.2,
-    envMapIntensity: 3.5,
+    iridescence: 1.0,
+    iridescenceIOR: 2.35,
+    iridescenceThicknessRange: [180, 540],
+    envMapIntensity: 2.5,
     flatShading: true
   });
 
-  // Mirror-polished S925 Platinum / White Gold band
+  // High-contrast mirror-polished Sterling Silver S925 / Platinum band
   const silverMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#eef4ff'),
+    color: new THREE.Color('#f4f7fc'),
     metalness: 1.0,
-    roughness: 0.065,
-    envMapIntensity: 2.4
+    roughness: 0.055,
+    envMapIntensity: 2.0
   });
 
   let loaded = false, visible = true, raf = 0, lastT = 0;
 
   function resize() {
     const stage = canvas.parentElement;
-    const w = (stage && stage.clientWidth) || 320;
-    const h = (stage && stage.clientHeight) || 260;
+    const w = (stage && stage.clientWidth) || 340;
+    const h = (stage && stage.clientHeight) || 300;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -2605,7 +2620,7 @@ if (canvas && hero) {
     const size = box.getSize(new THREE.Vector3());
     const maxAxis = Math.max(size.x, size.y, size.z) || 1;
     model.position.sub(center);
-    model.scale.setScalar(2.35 / maxAxis);
+    model.scale.setScalar(2.42 / maxAxis);
 
     model.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;
@@ -2615,7 +2630,8 @@ if (canvas && hero) {
       } else if (mn.includes('silver') || mn.includes('metal') || mn.includes('s925') || mn.includes('gold')) {
         obj.material = silverMat;
       } else {
-        obj.material.envMapIntensity = 2.0;
+        // Keep engraved "An ♥ Trang" texture material crisp & metallic
+        obj.material.envMapIntensity = 1.6;
         obj.material.needsUpdate = true;
       }
     });
@@ -2629,20 +2645,19 @@ if (canvas && hero) {
     raf = 0;
     if (!visible || document.hidden || !loaded) return;
     raf = requestAnimationFrame(renderFrame);
-    // Cap at ~35fps on mobile for ultra-smooth zero-heat rendering
     if (isMob && t - lastT < 28) return;
     lastT = t;
 
     const s = t * 0.001;
-    // Modern luxury showcase pose: diamond facing viewer, gentle hypnotic 3D sway + subtle float
-    pivot.rotation.x = 0.24 + Math.sin(s * 0.9) * 0.1;
-    pivot.rotation.y = Math.sin(s * 0.65) * 0.52;
+    // Hero 3/4 tilted pose (like studio renders 1 & 4): showcases 57-facet diamond crown, side stones & "An ♥ Trang" engraving
+    pivot.rotation.x = 0.42 + Math.sin(s * 0.85) * 0.1;
+    pivot.rotation.y = Math.sin(s * 0.6) * 0.55;
     pivot.rotation.z = Math.cos(s * 0.5) * 0.06;
-    pivot.position.y = Math.sin(s * 1.4) * 0.06;
+    pivot.position.y = Math.sin(s * 1.3) * 0.05;
 
-    // Orbit glint light gently so all 57 diamond facets sparkle continuously
-    glintLight.position.x = Math.cos(s * 1.6) * 2.4;
-    glintLight.position.y = 1.4 + Math.sin(s * 1.3) * 0.9;
+    // Orbit sparkle light so diamond facets flash continuously
+    glintLight.position.x = Math.cos(s * 1.7) * 2.8;
+    glintLight.position.y = 2.0 + Math.sin(s * 1.3) * 1.0;
 
     renderer.render(scene, camera);
   }
@@ -2650,7 +2665,6 @@ if (canvas && hero) {
   function start() { if (!raf && visible && loaded) raf = requestAnimationFrame(renderFrame); }
   function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-  // COMPLETELY stop WebGL loop whenever Slide 0 scrolls out of view -> 0% GPU on all other slides!
   new IntersectionObserver((es) => {
     visible = es[0].isIntersecting;
     if (visible) start(); else stop();
