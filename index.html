@@ -2524,80 +2524,88 @@ if (canvas && hero) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.38;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0.18, 4.4);
+  camera.position.set(0, 0.15, 4.35);
 
-  // High-Contrast Jewelry Studio Environment Map (deep obsidian + crisp white softboxes + subtle rainbow fire strips)
-  // This gives REAL dark-vs-white diamond facet contrast + mirror-chrome S925 reflections like studio renders!
+  // Luminous Jewelry Light-Tent Environment (80% bright white/ice-silver dome + crisp cyan/gold/sapphire prism bands -> NEVER dark/black!)
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color('#090d18');
-  const addStrip = (col, x, y, z, w, h, rx, ry) => {
+  envScene.background = new THREE.Color('#dceafa');
+  const addPanel = (col, x, y, z, w, h) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
       new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
     );
     m.position.set(x, y, z);
     m.lookAt(0, 0, 0);
-    if (rx) m.rotation.x += rx;
-    if (ry) m.rotation.y += ry;
     envScene.add(m);
   };
-  // Bright white overhead & key softboxes for mirror platinum highlights + diamond brilliance
-  addStrip(0xffffff, 0, 7, 2, 10, 3.2, 0, 0);
-  addStrip(0xffffff, 6, 4, 5, 4.5, 5, 0, 0);
-  addStrip(0xf0f6ff, -6, 3.5, 4, 4, 4.5, 0, 0);
-  addStrip(0xffffff, 0, -5, 5, 7, 1.8, 0, 0);
-  addStrip(0xeef4ff, 0, 2, -7, 8, 2.5, 0, 0);
-  // Subtle prismatic fire strips (cyan, warm gold, soft rose, violet) so 57 facets flash real rainbow dispersion
-  addStrip(0x88e8ff, 4.5, 1.5, 6, 1.4, 3.5, 0, 0);
-  addStrip(0xffe08a, -4.5, 2.2, 6, 1.2, 3.2, 0, 0);
-  addStrip(0xff9ad5, 2.8, -1.8, 6, 1.1, 2.4, 0, 0);
-  addStrip(0x9cb8ff, -3.2, -1.5, 5.5, 1.2, 2.4, 0, 0);
+  // Bright white studio tent panels for luminous silver S925 sheen
+  addPanel(0xffffff, 0, 6.5, 2, 14, 9);
+  addPanel(0xffffff, 6.5, 3, 4, 10, 9);
+  addPanel(0xffffff, -6.5, 3, 4, 10, 9);
+  addPanel(0xf4f9ff, 0, -6.5, 3, 14, 8);
+  addPanel(0xffffff, 0, 2, -7, 14, 9);
+  // Icy aqua, diamond-blue & warm champagne fire strips (gives bright sparkling facets like reference!)
+  addPanel(0x66e6ff, 4.2, 2.2, 5.5, 2.8, 4.2);
+  addPanel(0x9ff2ff, -4.2, 1.8, 5.5, 2.8, 4.2);
+  addPanel(0xffe7a8, 2.6, -2.0, 5.2, 2.2, 3.0);
+  addPanel(0xd8b8ff, -2.8, -1.6, 5.2, 2.0, 2.8);
+  // Small deep-sapphire contrast accents (just enough for crisp facet edges without making anything black)
+  addPanel(0x1f4b8f, 0, 0.5, 6.5, 1.1, 1.1);
+  addPanel(0x1c3d75, 5.5, -1.2, 2.5, 1.2, 2.2);
+  addPanel(0x1c3d75, -5.5, -1.2, 2.5, 1.2, 2.2);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(envScene, 0.015).texture;
+  scene.environment = pmrem.fromScene(envScene, 0.02).texture;
   pmrem.dispose();
 
-  // Sharp studio directional & orbiting sparkle point lights
-  const key = new THREE.DirectionalLight(0xffffff, 2.4);
-  key.position.set(3, 5, 5);
+  // Bright multi-angle jewelry lighting so silver stays bright white-silver and diamonds glow crystalline
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd4eaff, 1.45));
+  scene.add(new THREE.AmbientLight(0xf2f8ff, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(3, 5, 6);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xdbeeff, 1.2);
-  fill.position.set(-4, 2, 4);
-  scene.add(fill);
-  const glintLight = new THREE.PointLight(0xffffff, 3.2, 14);
-  glintLight.position.set(2, 2.5, 3.5);
+  const ice = new THREE.DirectionalLight(0xb8f0ff, 1.5);
+  ice.position.set(-4, 2.5, 5);
+  scene.add(ice);
+  const warm = new THREE.DirectionalLight(0xfff0cc, 1.0);
+  warm.position.set(0, -3, 4);
+  scene.add(warm);
+  const glintLight = new THREE.PointLight(0xffffff, 3.4, 15);
+  glintLight.position.set(2, 2.5, 4);
   scene.add(glintLight);
 
   const pivot = new THREE.Group();
   scene.add(pivot);
 
-  // Photorealistic 57-facet Brilliant Diamond material (high-contrast mirror facets + prismatic rainbow fire)
+  // Crystalline Icy-White 57-Facet Diamond (luminous inner fire + crisp facets, ZERO dark/black look)
   const diamondMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#ffffff'),
-    metalness: 0.92,
-    roughness: 0.0,
+    color: new THREE.Color('#eefcff'),
+    emissive: new THREE.Color('#66d6ff'),
+    emissiveIntensity: 0.16,
+    metalness: 0.76,
+    roughness: 0.02,
     ior: 2.417,
     reflectivity: 1.0,
     clearcoat: 1.0,
     clearcoatRoughness: 0.0,
     iridescence: 1.0,
     iridescenceIOR: 2.35,
-    iridescenceThicknessRange: [180, 540],
-    envMapIntensity: 2.5,
+    iridescenceThicknessRange: [150, 480],
+    envMapIntensity: 2.15,
     flatShading: true
   });
 
-  // High-contrast mirror-polished Sterling Silver S925 / Platinum band
+  // Bright luminous Sterling Silver S925 / Platinum band (satin-mirror white silver, never charcoal)
   const silverMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#f4f7fc'),
-    metalness: 1.0,
-    roughness: 0.055,
-    envMapIntensity: 2.0
+    color: new THREE.Color('#ffffff'),
+    metalness: 0.9,
+    roughness: 0.13,
+    envMapIntensity: 1.6
   });
 
   let loaded = false, visible = true, raf = 0, lastT = 0;
@@ -2630,8 +2638,7 @@ if (canvas && hero) {
       } else if (mn.includes('silver') || mn.includes('metal') || mn.includes('s925') || mn.includes('gold')) {
         obj.material = silverMat;
       } else {
-        // Keep engraved "An ♥ Trang" texture material crisp & metallic
-        obj.material.envMapIntensity = 1.6;
+        obj.material.envMapIntensity = 1.3;
         obj.material.needsUpdate = true;
       }
     });
@@ -2641,23 +2648,64 @@ if (canvas && hero) {
     start();
   });
 
+  // Smooth multi-angle luxury showcase choreography (14s seamless loop):
+  // [0..3.5s] Top-front crown view (khoe trọn 57 mặt cắt kim cương chủ + đá tấm hai bên như ảnh mẫu)
+  // [3.5..8s] Full 360° spin at 3/4 angle (khoe toàn thể dáng nhẫn, 4 chấu ôm, độ bóng bạc S925)
+  // [8..11.5s] Tilted engraving hero view (khoe mặt kim cương + dòng khắc "An ♥ Trang" bên trong)
+  // [11.5..14s] Glide smoothly back to crown showcase
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let t0 = 0;
+
   function renderFrame(t) {
     raf = 0;
     if (!visible || document.hidden || !loaded) return;
     raf = requestAnimationFrame(renderFrame);
     if (isMob && t - lastT < 28) return;
     lastT = t;
+    if (!t0) t0 = t;
 
-    const s = t * 0.001;
-    // Hero 3/4 tilted pose (like studio renders 1 & 4): showcases 57-facet diamond crown, side stones & "An ♥ Trang" engraving
-    pivot.rotation.x = 0.42 + Math.sin(s * 0.85) * 0.1;
-    pivot.rotation.y = Math.sin(s * 0.6) * 0.55;
-    pivot.rotation.z = Math.cos(s * 0.5) * 0.06;
-    pivot.position.y = Math.sin(s * 1.3) * 0.05;
+    const s = ((t - t0) * 0.001) % 14;
+    let rx = 0.4, ry = 0, rz = 0, sc = 1;
 
-    // Orbit sparkle light so diamond facets flash continuously
-    glintLight.position.x = Math.cos(s * 1.7) * 2.8;
-    glintLight.position.y = 2.0 + Math.sin(s * 1.3) * 1.0;
+    if (s < 3.5) {
+      // Phase 1: Diamond crown facing viewer + gentle shimmer tilt
+      const p = s / 3.5;
+      rx = 1.12 + Math.sin(p * Math.PI) * 0.12;
+      ry = Math.sin(p * Math.PI * 2) * 0.28;
+      rz = Math.sin(p * Math.PI) * 0.06;
+      sc = 1.08;
+    } else if (s < 8.0) {
+      // Phase 2: Lift up to 3/4 and perform full graceful 360° showcase spin
+      const p = (s - 3.5) / 4.5;
+      const e = smooth(Math.min(1, p * 2.5));
+      rx = lerp(1.12, 0.34, e);
+      ry = smooth(p) * Math.PI * 2;
+      rz = Math.sin(p * Math.PI) * 0.12;
+      sc = lerp(1.08, 0.98, e);
+    } else if (s < 11.5) {
+      // Phase 3: Romantic 3/4 view showcasing both diamond & "An ♥ Trang" inner band engraving
+      const p = (s - 8.0) / 3.5;
+      rx = 0.34 + Math.sin(p * Math.PI) * 0.16;
+      ry = Math.sin(p * Math.PI * 2) * 0.45;
+      rz = Math.cos(p * Math.PI) * 0.05;
+      sc = 1.0;
+    } else {
+      // Phase 4: Glide smoothly back to the diamond crown hero pose
+      const p = smooth((s - 11.5) / 2.5);
+      rx = lerp(0.34, 1.12, p);
+      ry = 0;
+      rz = 0;
+      sc = lerp(1.0, 1.08, p);
+    }
+
+    pivot.rotation.set(rx, ry, rz);
+    pivot.scale.setScalar(sc);
+    pivot.position.y = Math.sin(t * 0.0015) * 0.05;
+
+    // Orbit sparkle light continuously so every facet catches brilliant glints
+    const a = t * 0.0018;
+    glintLight.position.set(Math.cos(a) * 3.0, 2.2 + Math.sin(a * 0.8) * 1.1, 3.8);
 
     renderer.render(scene, camera);
   }
